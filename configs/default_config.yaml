@@ -1,0 +1,92 @@
+project:
+  name: "TraceWeaver"
+  version: "0.1.0"
+  random_seed: 42
+  device: "cpu" # Default to CPU-first execution; auto-switch to cuda if enabled and available
+  output_dir: "results"
+  logging_level: "INFO"
+
+dataset:
+  name: "lanl_cyber1"
+  raw_dir: "data/raw"
+  interim_dir: "data/interim"
+  processed_dir: "data/processed"
+  sources:
+    auth_file: "auth.txt.gz"
+    redteam_file: "redteam.txt.gz"
+  preprocessing:
+    filter_machine_accounts: true # Filter service/machine accounts ending in '$'
+    filter_failed_logons_only: false
+    time_window_seconds: 86400 # 24 hours per temporal snapshot
+    min_event_threshold: 5 # Prune isolated nodes with fewer events
+  split:
+    type: "temporal" # "temporal", "inductive_host", "inductive_user"
+    train_days: [1, 14]
+    val_days: [15, 21]
+    test_days: [22, 58]
+    unseen_host_fraction: 0.2 # Held-out inductive test hosts
+
+graph:
+  representation: "heterogeneous_dynamic"
+  node_types: ["user", "computer"]
+  edge_types: ["auth_event"]
+  directed: true
+  features:
+    node_degree_features: true
+    temporal_features: true
+    authentication_type_onehot: true
+    logon_type_onehot: true
+    node_embedding_dim: 32
+    edge_feature_dim: 16
+  perturbation:
+    enabled: false
+    missing_edge_rates: [0.05, 0.10, 0.20, 0.50]
+    missing_node_rates: [0.05, 0.10, 0.20]
+
+models:
+  baselines:
+    random_forest:
+      n_estimators: 100
+      max_depth: 15
+      class_weight: "balanced"
+      n_jobs: -1
+    tabular_mlp:
+      hidden_dims: [64, 32]
+      dropout: 0.2
+      learning_rate: 0.001
+      batch_size: 512
+      epochs: 20
+  gnn:
+    gcn:
+      hidden_dims: [64, 32]
+      dropout: 0.2
+      learning_rate: 0.001
+      epochs: 30
+    gat:
+      hidden_dims: [64, 32]
+      num_heads: 4
+      dropout: 0.2
+      learning_rate: 0.001
+      epochs: 30
+    graphsage:
+      hidden_dims: [64, 32]
+      aggregator: "mean"
+      dropout: 0.2
+      learning_rate: 0.001
+      epochs: 30
+
+evaluation:
+  metrics:
+    - "auprc"
+    - "auroc"
+    - "f1_score"
+    - "precision_at_k"
+    - "recall_at_k"
+    - "fpr_at_fixed_recall"
+  k_thresholds: [10, 50, 100, 500]
+  fixed_recall_levels: [0.90, 0.95, 0.99]
+  interpretability:
+    enabled: true
+    method: "gnn_explainer"
+    num_hops: 2
+    faithfulness_fidelity_sparsity: true
