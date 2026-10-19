@@ -1,26 +1,27 @@
 # Research Specification: TraceWeaver
 
 **Project Title:** TraceWeaver: Graph Neural Networks for Lateral-Movement Detection  
-**Document Version:** 1.0.0  
-**Status:** Approved Research Protocol / Pre-Experimental Specification  
+**Document Version:** 1.1.0  
+**Status:** Literature-Updated Research Specification  
 **Lead Research Engineer:** TraceWeaver Research Team  
+**Last Updated:** October 2026 (Post-Literature Review Revisions)  
 
 ---
 
-## 1. Problem Statement and Motivation
+## 1. Problem Statement and Literature Motivation
 
-Enterprise cybersecurity operations face severe challenges in detecting **lateral movement**—the phase of an intrusion wherein an adversary, having gained an initial foothold, traverses internal networks using compromised credentials and legitimate remote-administration protocols (e.g., Kerberos, NTLM, RDP, SMB, WMI, SSH) to expand access toward high-value assets.
+Enterprise cybersecurity operations face severe challenges in detecting **lateral movement**—the phase of an intrusion wherein an adversary, having gained an initial foothold, traverses internal networks using compromised credentials and legitimate remote-administration protocols (e.g., Kerberos, NTLM, RDP, SMB, WMI) to expand access toward high-value assets [Al-Eroud & Karabatis, 2020].
 
 Traditional enterprise intrusion detection systems (IDS) and Security Information and Event Management (SIEM) rules rely predominantly on:
-1. **Signature and heuristic matching:** Easily bypassed by living-off-the-land techniques (e.g., legitimate admin tools used by unauthorized accounts).
-2. **Tabular machine learning:** Models (such as Random Forest, Logistic Regression, and Gradient Boosted Decision Trees) that treat authentication events as independent and identically distributed ($i.i.d.$) tabular records.
+1. **Signature and heuristic matching:** Easily bypassed by living-off-the-land (LotL) techniques that leverage native administrative utilities.
+2. **Tabular machine learning:** Models (such as Random Forest, Logistic Regression, and XGBoost) that treat authentication events as independent and identically distributed ($i.i.d.$) tabular records.
 
-The fundamental flaw of the tabular assumption in lateral-movement detection is that **lateral movement is intrinsically relational and sequential**. An authentication event from host $A$ to host $B$ cannot be deemed anomalous solely by inspecting its point-in-time attributes (such as authentication type or logon time); its malicious nature emerges from its position in an evolving topological path (e.g., $C_1 \to C_2 \to C_3$), the sudden bridging of network communities, and the context of historical multi-hop credential usage.
+The fundamental flaw of the $i.i.d.$ tabular assumption in lateral-movement detection is that **lateral movement is intrinsically relational, sequential, and contextual**. An authentication event from host $A$ to host $B$ cannot be deemed anomalous solely by inspecting its point-in-time attributes (such as authentication type or logon time); its malicious nature emerges from its position in an evolving topological path (e.g., $C_1 \to C_2 \to C_3$), the sudden bridging of network communities, and the context of historical multi-hop credential usage [Bowman et al., 2020; King & Huang, 2022].
 
-Graph Neural Networks (GNNs) offer a natural representational paradigm for this problem by operating over dynamic, heterogeneous enterprise interaction graphs. However, current academic literature exhibits several critical gaps:
-- **Overly optimistic claims:** Many studies claim near-perfect detection (e.g., AUROC > 0.99) on synthetic or unrepresentative subsets without accounting for severe class imbalance.
-- **Inconsistent evaluation protocols:** Differing preprocessing choices, broad labeling heuristics, and random cross-validation leak topological information between train and test splits (as highlighted by Larroche et al., 2024).
-- **Unknown sensitivity to distribution shifts:** Little is known about how GNNs degrade under temporal shifts, previously unseen hosts/users (inductive generalization), and missing telemetry.
+Graph Neural Networks (GNNs) offer a natural representational paradigm for this problem by operating over dynamic, heterogeneous enterprise interaction graphs. However, recent critical audits of cybersecurity machine learning [Arp et al., USENIX Security 2022; Larroche, ESORICS 2024 / arXiv:2607.29390] have revealed major flaws in the existing literature:
+- **Overly optimistic claims:** Many prior studies claim near-perfect detection (e.g., AUROC $> 0.99$) by relying on arbitrary data filtering, broad heuristic labeling, or random cross-validation that leaks future edges into training sets.
+- **The Tabular Baseline Deficit:** Established machine learning research [Grinsztajn et al., NeurIPS 2022] proves that tuned gradient-boosted decision trees (XGBoost) routinely outperform deep neural networks on tabular datasets. Yet, existing graph security papers rarely evaluate whether an XGBoost model *augmented with graph topological features* can match or exceed GNN performance with a fraction of the computational cost.
+- **Unexamined Operational Fragility:** No prior study has systematically mapped the performance breakdown of GNNs under **incomplete telemetry** (e.g., 5% to 50% dropped authentication logs), nor quantitatively evaluated whether graph explanations (GNNExplainer) faithfully highlight true multi-hop red-team attack trajectories rather than noisy background infrastructure.
 
 **TraceWeaver** is designed as a rigorous empirical investigation to determine whether graph-based machine learning offers genuine, reproducible advantages over tabular baselines, and to delineate the exact operational boundaries under which these advantages persist.
 
@@ -28,17 +29,17 @@ Graph Neural Networks (GNNs) offer a natural representational paradigm for this 
 
 ## 2. Research Questions
 
-### Primary Research Question
-> **Can graph-based machine learning detect lateral movement more effectively than traditional tabular machine learning, and under which evaluation conditions does any advantage persist?**
+### Primary Research Question (Refined)
+> **Under what operational conditions (extreme class imbalance, missing telemetry, unseen hosts, and explainability constraints) does graph-based machine learning offer a measurable advantage over tree-based ensembles augmented with graph features for detecting lateral movement in enterprise networks?**
 
 ### Secondary Research Questions
-1. **Model Architecture Comparison:** Do Graph Convolutional Networks (GCN) and Graph Attention Networks (GAT) outperform tuned Random Forest and XGBoost classifiers when evaluated under identical feature availability?
-2. **Extreme Class Imbalance & Rarity:** Are graph models more effective at detecting rare lateral-movement events when the malicious-to-benign ratio is representative of realistic enterprise environments ($\le 10^{-4}$)?
-3. **Inductive Generalization:** How well do graph models generalize to previously unseen hosts or users compared to tabular baselines?
-4. **Temporal Robustness & Distribution Shifts:** How does model performance change when trained on historical time windows and evaluated on future operational periods?
-5. **Robustness to Incomplete Telemetry:** How sensitive are graph models to missing nodes, dropped authentication edges, or incomplete event telemetry?
-6. **Interpretability & Path Attribution:** Can graph explanation methods (e.g., GNNExplainer, SubgraphX) reliably identify authentic multi-hop attack paths and suspicious relationships without high false-attribution rates?
-7. **Graph Construction Sensitivity:** How significantly does the choice of graph representation (e.g., bipartite user-host graphs vs. host-to-host interaction graphs with edge attributes) affect detection efficacy?
+1. **RQ1 (Model Comparison with Graph-Feature Augmentation):** Do Graph Convolutional Networks (GCN) and Graph Attention Networks (GAT) outperform tuned Random Forest and XGBoost models when the tree-based ensembles are also provided with graph-derived topological features (in-degree, out-degree, PageRank, ego-network counts)?
+2. **RQ2 (Extreme Class Imbalance & Base-Rate Fallacy):** Under realistic enterprise class imbalance ($\le 10^{-4}$), do graph models achieve higher Recall@k and lower False Positive Rates at 95% target recall ($\text{FPR}@95\%$) than tabular baselines, or do they suffer from alert fatigue due to neighborhood score diffusion?
+3. **RQ3 (Inductive Generalization to Unseen Hosts):** How does the performance degradation of inductive GNNs (GraphSAGE) compare to tabular models when evaluated on previously unseen enterprise hosts?
+4. **RQ4 (Temporal Distribution Shift):** How does model performance degrade across progressive future chronological periods (e.g., Days 22–58 on LANL Cyber1) after training on historical baselines (Days 1–14)?
+5. **RQ5 (Missing Telemetry & Edge Perturbation):** How sensitive are GNNs vs. tabular models to progressive edge and node dropout (5%, 10%, 20%, 50% missing authentication telemetry)?
+6. **RQ6 (Faithfulness of Graph Explanations):** Do explanatory subgraphs generated by GNNExplainer satisfy quantitative faithfulness metrics (Fidelity+, Fidelity-, Sparsity) when evaluated against verified ground-truth red-team traversal paths?
+7. **RQ7 (Representation Formulation):** How significantly does graph construction (edge-attributed host multigraph vs. bipartite user-host interaction graph) affect detection efficacy?
 
 ---
 
@@ -46,173 +47,140 @@ Graph Neural Networks (GNNs) offer a natural representational paradigm for this 
 
 All hypotheses in TraceWeaver are **provisional scientific hypotheses** subject to empirical verification, falsification, and null-hypothesis testing. They must not be treated as established findings.
 
-* **Provisional Hypothesis 1 (H1 — Representation Advantage):**  
-  *Graph models improve detection performance over tabular baselines under at least some evaluation conditions (specifically when multi-hop relational structure and neighborhood context provide distinguishing signal).*
-  * **Null Hypothesis ($H_{1,0}$):** GNNs achieve equal or lower Area Under the Precision-Recall Curve (AUPRC) compared to tuned tabular baselines across all evaluation regimes.
+* **Provisional Hypothesis 1 (H1 — Representation & Message-Passing Advantage):**  
+  *End-to-end Graph Neural Networks (GCN, GAT, GraphSAGE) achieve higher Area Under the Precision-Recall Curve (AUPRC) than tuned tabular baselines (XGBoost, Random Forest), even when tabular baselines are augmented with graph centrality and degree features.*
+  * **Null Hypothesis ($H_{1,0}$):** XGBoost augmented with graph topological features achieves equal or higher AUPRC compared to GCN and GAT on chronological test sets ($\Delta \text{AUPRC} \le 0$).
 
-* **Provisional Hypothesis 2 (H2 — Rare Event Sensitivity & Alert Burden):**  
-  *Graph models may improve recall on rare lateral-movement events, potentially at the cost of increased false positives due to neighborhood score diffusion.*
-  * **Null Hypothesis ($H_{2,0}$):** GNNs exhibit identical or lower recall at fixed low false-positive rates (e.g., $\text{FPR} \le 10^{-3}$) compared to tabular baselines.
+* **Provisional Hypothesis 2 (H2 — Rare Event Alert Burden & Score Diffusion):**  
+  *Graph models may improve recall on rare lateral-movement events, but will generate higher false-positive rates at target recall levels ($\text{FPR}@95\%$) compared to tree ensembles due to score diffusion across dense graph neighborhoods.*
+  * **Null Hypothesis ($H_{2,0}$):** GNNs achieve an equal or lower $\text{FPR}@95\%$ recall compared to tabular baselines under operational imbalance ($\le 10^{-4}$).
 
-* **Provisional Hypothesis 3 (H3 — Inductive & Temporal Degradation):**  
-  *Graph models trained on earlier periods behave differently on future periods or unseen entities, experiencing performance degradation when structural graph patterns shift.*
-  * **Null Hypothesis ($H_{3,0}$):** GNN detection metrics remain statistically invariant across chronological future splits and inductive held-out host partitions.
+* **Provisional Hypothesis 3 (H3 — Inductive Generalization Robustness):**  
+  *Inductive GraphSAGE models maintain higher relative detection performance than tabular baselines when evaluated on subgraphs containing previously unseen hosts (held-out inductive partition).*
+  * **Null Hypothesis ($H_{3,0}$):** The relative performance degradation ($\Delta \text{AUPRC}_{\text{inductive}}$) of GraphSAGE is greater than or equal to that of XGBoost when evaluated on unseen hosts.
 
-* **Provisional Hypothesis 4 (H4 — Relational Information Sensitivity):**  
-  *Graph-model performance degrades monotonically when relevant relational information (edges or intermediate nodes) is removed or missing from event telemetry.*
-  * **Null Hypothesis ($H_{4,0}$):** GNN performance is invariant to edge dropout rates up to 50% in the test interaction graph.
+* **Provisional Hypothesis 4 (H4 — Fragility to Missing Telemetry):**  
+  *GNN performance degrades monotonically and at a faster rate than tabular baselines as authentication edges are progressively dropped (5% to 50% missingness), due to multi-hop message passing disruption.*
+  * **Null Hypothesis ($H_{4,0}$):** The rate of performance degradation ($\frac{d\text{AUPRC}}{d\text{dropout}}$) for GNNs is less than or equal to the rate of degradation for tabular models under missing telemetry.
 
-* **Provisional Hypothesis 5 (H5 — Explanation Faithfulness):**  
-  *Graph explanations identify useful attack-related relationships, but their faithfulness must be evaluated through rigorous perturbation tests rather than visual plausibility alone.*
-  * **Null Hypothesis ($H_{5,0}$):** Explanatory subgraphs selected by GNNExplainer show no higher overlap with ground-truth red-team paths than randomly selected incident subgraphs.
+* **Provisional Hypothesis 5 (H5 — Explanation Faithfulness vs. Spurious Attribution):**  
+  *GNNExplainer produces explanatory subgraphs that exhibit statistically significant overlap with verified red-team attack paths (Jaccard similarity $> \text{random baseline}$) and high Fidelity+, but suffers from fidelity degradation on high-degree server nodes.*
+  * **Null Hypothesis ($H_{5,0}$):** Explanatory subgraphs selected by GNNExplainer show no higher overlap with ground-truth red-team paths than random degree-matched subgraphs.
 
 ---
 
 ## 4. Scope and Non-Goals
 
 ### In-Scope
-- Host authentication logs and remote logon events (Kerberos, NTLM, Network, Interactive).
-- Bipartite and directed multigraph construction from operational enterprise audit logs.
-- Comparative evaluation between tabular classifiers (Random Forest, XGBoost, MLP) and graph neural networks (GCN, GAT, GraphSAGE).
-- Chronological time-series evaluation splits preventing temporal leakage.
-- Inductive splits isolating unseen hosts and users.
-- Systematic perturbation testing (edge dropping, node removal, attribute masking).
-- Quantitative faithfulness metrics for graph explainability.
+- Enterprise authentication telemetry (Kerberos, NTLM, Network, Interactive, Batch logons).
+- Bipartite and directed edge-attributed multigraph construction from operational enterprise audit logs (LANL Cyber1).
+- Controlled three-tier model comparison:
+  - **Tier 1:** Raw Tabular ML (Logistic Regression, Random Forest, XGBoost).
+  - **Tier 2:** Graph-Feature-Augmented Tabular ML (XGBoost + In/Out Degree, PageRank, Clustering Coefficients).
+  - **Tier 3:** End-to-End Graph Neural Networks (GCN, GAT, GraphSAGE).
+- Strict chronological time-series evaluation splits preventing temporal and topological leakage.
+- Inductive splits isolating unseen hosts.
+- Systematic perturbation testing (5%–50% edge and node dropout).
+- Quantitative mathematical faithfulness metrics for graph explainability (Fidelity+, Fidelity-, Sparsity).
 
 ### Non-Goals (Explicitly Out of Scope)
-- **Deep Packet Inspection (DPI):** TraceWeaver does not analyze raw PCAP payloads or packet content.
-- **Kernel-Level Provenance Tracing:** Does not track fine-grained intra-host syscall provenance DAGs (e.g., `read()` / `write()` / `clone()` system calls within a single OS).
-- **Automated Active Remediation:** TraceWeaver evaluates detection and ranking algorithms; it does not implement automated firewall blocking or host isolation mechanisms.
-- **Real-Time Streaming Production Deployment:** The focus is on offline scientific benchmarking and evaluation methodology, not a 24/7 industrial production service.
+- **Deep Packet Inspection (DPI):** TraceWeaver does not analyze raw PCAP payloads.
+- **Kernel-Level Syscall Provenance:** Does not track intra-host OS system call DAGs (`read()` / `write()` / `clone()`).
+- **Automated Active Remediation:** TraceWeaver evaluates detection and ranking algorithms; it does not implement automated firewall blocking or host isolation.
+- **Production 24/7 Deployment:** Focus is on offline scientific benchmarking and evaluation methodology, not industrial engineering.
 
 ---
 
-## 5. Proposed Models and Baselines
-
-To ensure fair and rigorous benchmarking, all models will be evaluated under identical information constraints. Tabular models will be evaluated on both raw event features and graph-derived centrality features (to test whether tabular models simply need graph features or if end-to-end GNN message passing is necessary).
+## 5. Proposed Models and Controlled Baseline Tiers
 
 ```mermaid
 graph TD
     Data[Raw Authentication Logs] --> Feat[Feature Extraction & Graph Construction]
-    Feat --> Tab[Tabular Baselines]
-    Feat --> Graph[Graph Neural Networks]
     
-    Tab --> LR[Logistic Regression]
-    Tab --> RF[Random Forest]
-    Tab --> XGB[XGBoost / LightGBM]
-    Tab --> TMLP[Tabular MLP]
+    Feat --> T1[Tier 1: Raw Tabular Baselines]
+    Feat --> T2[Tier 2: Graph-Feature-Augmented Tabular]
+    Feat --> T3[Tier 3: End-to-End Graph Neural Networks]
     
-    Graph --> GCN[Graph Convolutional Network]
-    Graph --> GAT[Graph Attention Network]
-    Graph --> SAGE[GraphSAGE Inductive]
-    Graph --> DynGNN[Temporal Edge GNN]
+    T1 --> RF1[Random Forest (Raw Features)]
+    T1 --> XGB1[XGBoost (Raw Features)]
     
-    Tab --> Bench[Evaluation Suite: AUPRC, P@k, FPR@Recall, Shifts]
-    Graph --> Bench
+    T2 --> RF2[Random Forest + Graph Centrality Features]
+    T2 --> XGB2[XGBoost + Graph Centrality Features]
+    
+    T3 --> GCN[GCN (Edge-Attributed)]
+    T3 --> GAT[GAT (Multi-Head Attention)]
+    T3 --> SAGE[GraphSAGE (Inductive Neighborhood Aggregation)]
+    
+    T1 --> Bench[Evaluation Suite: AUPRC, P@k, FPR@95%, Perturbations, Fidelity]
+    T2 --> Bench
+    T3 --> Bench
 ```
 
-### 5.1 Tabular Baselines
-1. **Logistic Regression (Class-Weighted):** Linear baseline serving as a calibrated reference.
-2. **Random Forest (Balanced):** Ensemble of decision trees with cost-sensitive bagging to address class imbalance.
-3. **XGBoost / LightGBM:** State-of-the-art gradient boosted decision trees with `scale_pos_weight` tuning.
-4. **Tabular Multi-Layer Perceptron (MLP):** Feed-forward deep architecture trained on normalized event features.
-
-### 5.2 Graph Neural Networks
-1. **Graph Convolutional Network (GCN):** Spectral-approximation graph convolutions (Kipf & Welling) over host interaction graphs.
-2. **Graph Attention Network (GAT):** Multi-head self-attention over local neighborhoods (Veličković et al.) allowing anisotropic message passing.
-3. **GraphSAGE (Sample and Aggregate):** Inductive neighborhood sampling and aggregation (Hamilton et al.), essential for scaling and generalizing to unseen hosts.
-4. **Dynamic / Temporal Edge Predictor:** Temporal snapshot GNN or continuous-time link predictor mapping evolving credential usage.
+### 5.1 Baseline Tiers
+1. **Tier 1 (Raw Tabular):** Models trained strictly on per-event tabular features (auth type, logon type, orientation, outcome, time-of-day, cross-host flag).
+2. **Tier 2 (Graph-Augmented Tabular):** Models trained on per-event tabular features *plus* graph topological attributes computed on the training graph snapshot (source and destination in-degree, out-degree, degree ratios, PageRank, hub/authority scores).
+3. **Tier 3 (End-to-End GNNs):**
+   - **GCN [Kipf & Welling, 2017]:** First-order localized spectral convolutions with edge-attribute projection.
+   - **GAT [Veličković et al., 2018]:** Multi-head self-attention over local neighborhoods to dynamically weight anomalous edges.
+   - **GraphSAGE [Hamilton et al., 2017]:** Inductive neighborhood sampling and aggregation, enabling generalization to unseen hosts.
 
 ---
 
 ## 6. Proposed Metrics
 
-Standard accuracy and unweighted ROC curves are fundamentally misleading in enterprise cybersecurity where benign authentications exceed $10^8$ and malicious events number in the hundreds. TraceWeaver adopts metrics tailored for extreme class imbalance and operational SOC utility:
+Standard accuracy and unweighted ROC curves are fundamentally misleading in enterprise cybersecurity where benign authentications exceed $10^8$ and malicious events number in the hundreds [Sommer & Paxson, 2010; Larroche, 2024]. TraceWeaver enforces metrics tailored for extreme class imbalance and operational SOC triage:
 
 1. **Area Under the Precision-Recall Curve (AUPRC / Average Precision):**  
-   The primary comparative metric. Unlike AUROC, AUPRC directly penalizes false positive inflation in sparse positive regimes.
+   The primary comparative metric. Directly penalizes false positive inflation in sparse positive regimes.
 2. **Area Under the ROC Curve (AUROC):**  
-   Retained for historical comparability with existing literature, but interpreted cautiously.
-3. **Precision@k ($P@k$) for $k \in \{10, 50, 100, 500\}$:**  
+   Retained as a secondary metric for historical comparability, interpreted with caution.
+3. **Precision@k ($P@k$) for $k \in \{10, 50, 100\}$:**  
    Simulates operational SOC triage capacity. Represents the precision achieved when an analyst reviews only the top-$k$ highest risk alerts per day.
-4. **Recall@k ($R@k$) for $k \in \{10, 50, 100, 500\}$:**  
+4. **Recall@k ($R@k$) for $k \in \{10, 50, 100\}$:**  
    Proportion of all true lateral movement events captured within the top-$k$ alerts.
 5. **False Positive Rate at Target Recall ($\text{FPR}@90\%$, $\text{FPR}@95\%$):**  
    The rate of false alarms generated when the detection threshold is adjusted to capture 90% or 95% of attacks.
-6. **F1-Score (Optimal and Threshold-Agnostic):**  
-   Calculated at best threshold on validation set and evaluated on test set.
+6. **Explanation Fidelity & Sparsity:**  
+   - $\text{Fidelity}+ = y_i - \hat{y}_i^{G \setminus G_{\text{exp}}}$ (Probability drop when explanatory subgraph is removed).
+   - $\text{Fidelity}- = y_i - \hat{y}_i^{G_{\text{exp}}}$ (Probability difference when only explanatory subgraph is preserved).
+   - $\text{Sparsity} = 1 - \frac{|\mathcal{E}_{\text{exp}}|}{|\mathcal{E}|}$ (Compactness of the identified path).
 
 ---
 
-## 7. Data Requirements and Graph Representation
-
-### 7.1 Graph Formulation
-Enterprise authentication telemetry naturally forms a **time-attributed, heterogeneous multigraph**:
-$$\mathcal{G}(t) = (\mathcal{V}_U, \mathcal{V}_C, \mathcal{E}(t), \mathcal{X}_V, \mathcal{X}_E)$$
-- **Node sets:**
-  - $\mathcal{V}_U$: User accounts (e.g., `U147@DOM1`).
-  - $\mathcal{V}_C$: Computers / Endpoints (e.g., `C625`).
-- **Edge set $\mathcal{E}(t)$:** Directed authentication events $(u, c_{\text{src}}, c_{\text{dst}}, t)$ indicating user $u$ authenticated from computer $c_{\text{src}}$ to computer $c_{\text{dst}}$ at time $t$.
-- **Edge attributes $\mathcal{X}_E$:** Authentication package (Kerberos, NTLM, Negotiate), logon type (Network, Interactive, Batch), orientation (LogOn, LogOff), and outcome (Success, Failure).
-
-TraceWeaver supports both:
-1. **Bipartite Heterogeneous Formulation:** Explicit nodes for Users and Computers with heterogeneous message passing.
-2. **Projected Host Interaction Multigraph:** Nodes represent Computers; edges represent authentication flows with user identity embedded as edge attributes.
-
----
-
-## 8. Experimental Design
+## 7. Experimental Protocols
 
 TraceWeaver executes five distinct evaluation protocols to answer the primary and secondary research questions:
 
-| Protocol | Purpose | Split Strategy | Target Metric |
+| Protocol | Purpose | Split Strategy | Primary Metric |
 | :--- | :--- | :--- | :--- |
-| **Protocol 1: Temporal Holdout** | Standard benchmark; prevents future leakage | Train: Days $1 \dots T_1$<br>Val: Days $T_1+1 \dots T_2$<br>Test: Days $T_2+1 \dots T_3$ | AUPRC, $P@k$, AUROC |
-| **Protocol 2: Inductive Generalization** | Evaluates unseen hosts / users | Mask $20\%$ of hosts during training; evaluate only on subgraphs involving unseen entities | Inductive AUPRC, $R@50$ |
-| **Protocol 3: Rarity Stress-Testing** | Tests model stability across imbalance levels | Subsample benign background at varying ratios ($10^{-2}, 10^{-3}, 10^{-4}, 10^{-5}$) | AUPRC vs. Pos-to-Neg Curve |
-| **Protocol 4: Graph Perturbation** | Tests robustness to missing telemetry | Randomly drop $5\%, 10\%, 20\%, 50\%$ of edges/nodes in test graph | Performance degradation $\Delta$ |
-| **Protocol 5: Explainability Fidelity** | Evaluates explanation faithfulness | Generate subgraphs via GNNExplainer; compute fidelity and intersection with red team paths | Fidelity+, Fidelity-, Path Jaccard |
+| **Protocol 1: Chronological Temporal Benchmark** | Controlled comparison of Tier 1, 2, and 3 models without future leakage | Train: Days 1–14<br>Val: Days 15–21<br>Test: Days 22–58 | AUPRC, $P@50$, $\text{FPR}@95\%$ |
+| **Protocol 2: Inductive Host Generalization** | Evaluates generalization to previously unseen computers | Mask 20% of hosts from training graph; evaluate on test subgraphs with unseen hosts | Inductive AUPRC, $R@50$ |
+| **Protocol 3: Rarity Stress-Testing** | Tests model stability across varying imbalance levels | Subsample benign background at ratios ($10^{-2}, 10^{-3}, 10^{-4}, 10^{-5}$) | AUPRC vs. Base-Rate Curve |
+| **Protocol 4: Missing Telemetry & Perturbation** | Tests robustness to dropped event logs | Progressively drop 5%, 10%, 20%, 50% of test edges and nodes | $\Delta \text{AUPRC}$, $\frac{d\text{AUPRC}}{d\text{dropout}}$ |
+| **Protocol 5: Explainability Faithfulness** | Evaluates mathematical fidelity on verified red-team paths | Generate subgraphs via GNNExplainer; compare against `redteam.txt` trajectories | Fidelity+, Fidelity-, Path Jaccard |
 
 ---
 
-## 9. Threats to Validity
+## 8. Threats to Validity and Mitigation
 
-1. **Construct Validity:**  
-   *Risk:* Ground truth labels from red-team logs may not capture 100% of adversarial actions, or may label background noise incorrectly.  
-   *Mitigation:* Strict adherence to documented red-team events matching exact 4-tuples `(time, user, source_computer, dest_computer)` as formalized by Larroche et al. (2024).
-2. **Internal Validity (Data Leakage):**  
-   *Risk:* Random $k$-fold cross-validation in graph datasets creates topological leakage between train and test sets.  
-   *Mitigation:* Strict chronological temporal splitting. Transductive training strictly limits edge visibility to past timestamps.
+1. **Construct Validity (Label Alignment):**  
+   *Risk:* Broad heuristic labeling artificially inflates metrics by labeling benign tasks as attacks.  
+   *Mitigation:* Strict adherence to verified 4-tuple matching `(time, user, source_computer, dest_computer)` from `redteam.txt`, following Larroche [ESORICS 2024].
+2. **Internal Validity (Temporal and Topological Leakage):**  
+   *Risk:* Random cross-validation or including test edges in GNN message passing leaks structural information.  
+   *Mitigation:* Strict chronological temporal splitting. Graph snapshots at time $t$ only contain edges from $t' \le t$.
 3. **External Validity:**  
-   *Risk:* Findings on a single enterprise dataset (e.g., LANL) may not generalize to different enterprise architectures or cloud-native networks.  
-   *Mitigation:* Explicitly document environment assumptions and benchmark across multiple temporal epochs.
+   *Risk:* Findings on LANL Cyber1 may reflect Los Alamos-specific network topology.  
+   *Mitigation:* Explicitly document topology characteristics (degree distributions, diurnal cycles) and validate core modules against synthetic and Mordor ATT&CK scenarios.
 4. **Statistical Conclusion Validity:**  
-   *Risk:* High variance due to low positive counts (e.g., hundreds of attack events).  
-   *Mitigation:* Repeated experimental runs across multiple random seeds with 95% bootstrapped confidence intervals.
+   *Risk:* Small positive sample sizes causing high metric variance.  
+   *Mitigation:* Repeated experimental runs across 5 fixed random seeds with bootstrapped 95% confidence intervals.
 
 ---
 
-## 10. Reproducibility Requirements
+## 9. Expected Contributions
 
-- **Deterministic Seeds:** Fixed random seeds for Python, NumPy, PyTorch, and scikit-learn across all scripts.
-- **Config-Driven Architecture:** All hyperparameters, data paths, and evaluation flags stored in declarative YAML files.
-- **Raw vs. Derived Separation:** Raw data files are treated as read-only. All intermediate graphs and features written to `data/interim/` or `data/processed/`.
-- **Environment Pinning:** Dependencies tracked in `pyproject.toml`.
-- **Test-Driven Verification:** Core modules must pass automated unit tests (`pytest`) before experiment execution.
-
----
-
-## 11. Ethical Considerations
-
-- **Dual-Use Assessment:** TraceWeaver develops defensive detection and explanation mechanisms. It does not publish new exploit primitives or weaponized lateral movement tools.
-- **Data Privacy & Redaction:** All datasets evaluated (LANL, OpTC) are publicly released and fully anonymized by their respective research institutions. TraceWeaver preserves anonymization throughout analysis.
-- **Responsible Disclosure:** Any unexpected vulnerabilities uncovered in benchmark tools or public pipelines will follow standard responsible disclosure practices.
-
----
-
-## 12. Expected Contributions
-
-1. A standardized, reproducible benchmark comparing tabular ML and GNNs on enterprise lateral movement under strict temporal and inductive constraints.
-2. Empirical quantification of the performance degradation suffered by graph models under missing telemetry and temporal distribution shifts.
-3. Quantitative evaluation of GNN explanation faithfulness on true red-team attack paths.
-4. An open-source, modular research framework with CPU-first testing support and deterministic configuration tracking.
+1. **The First Controlled Tabular-vs-GNN Benchmark for Lateral Movement:** Establishing whether GNN message passing provides a real advantage over tuned XGBoost models augmented with graph features.
+2. **First Empirical Mapping of GNN Breakdown Under Incomplete Telemetry:** Quantifying how dropped logs (5%–50% missingness) degrade GNN vs. tabular detection performance.
+3. **Quantitative Benchmark of GNN Explanation Faithfulness:** Replacing subjective subgraph visualizations with rigorous Fidelity+, Fidelity-, and ground-truth red-team path Jaccard evaluations.
+4. **Reproducible, CPU-Verified Research Framework:** An open-source, config-driven framework ensuring complete experimental reproducibility.
