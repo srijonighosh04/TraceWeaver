@@ -108,7 +108,12 @@ def stream_auth_events(
                 result = parts[8]
 
                 # Filter out machine accounts if requested (typically end in $)
-                if filter_machine_accounts and (src_user.endswith("$") or dst_user.endswith("$")):
+                if filter_machine_accounts and (
+                    src_user.endswith("$")
+                    or dst_user.endswith("$")
+                    or src_user.split("@")[0].endswith("$")
+                    or dst_user.split("@")[0].endswith("$")
+                ):
                     continue
 
                 is_lm = False

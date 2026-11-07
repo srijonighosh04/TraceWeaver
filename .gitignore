@@ -45,10 +45,15 @@ Desktop.ini
 $RECYCLE.BIN/
 .DS_Store
 
-# Jupyter Notebook checkpoints
+# Jupyter Notebook & Testing caches
 .ipynb_checkpoints
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
-# Large datasets & raw logs (rule: keep raw separate from derived, do not commit large files)
+# Raw and large datasets (Strict Rule: Keep raw separate from derived; never commit large data)
 data/raw/*
 !data/raw/.gitkeep
 data/interim/*
@@ -56,7 +61,39 @@ data/interim/*
 data/processed/*
 !data/processed/.gitkeep
 
-# Model weights, checkpoints and caches
+# Explicitly keep dataset manifests tracked in version control
+!data/manifests/
+!data/manifests/*.json
+
+# Large data formats and compressed archives (prevent accidental commits anywhere in tree)
+*.txt.gz
+*.csv.gz
+*.tar.gz
+*.tar
+*.zip
+*.7z
+*.bz2
+*.xz
+*.parquet
+*.feather
+*.h5
+*.hdf5
+*.arrow
+*.npy
+*.npz
+*.evtx
+*.pcap
+*.pcapng
+
+# Partial / resumable download artifacts and temporary files
+*.part
+*.crdownload
+*.download
+*.tmp
+*.temp
+*.bak
+
+# Model weights, checkpoints and serializations
 *.pt
 *.pth
 *.onnx
@@ -75,8 +112,16 @@ reports/*
 !reports/literature/*
 *.log
 
-# Sensitive credentials & environment variables
+# Sensitive credentials, tokens, environment variables & private keys
 .env
 .env.*
 secrets.yaml
 credentials.json
+*.token
+tokens.json
+auth_token.txt
+.netrc
+*.pem
+*.key
+*.cert
+*.crt
