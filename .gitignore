@@ -108,6 +108,7 @@ figures/*
 !figures/.gitkeep
 reports/*
 !reports/.gitkeep
+!reports/*.md
 !reports/literature/
 !reports/literature/*
 *.log
