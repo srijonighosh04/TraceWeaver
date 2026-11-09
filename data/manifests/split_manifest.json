@@ -1,0 +1,40 @@
+{
+  "manifest_version": "1.0.0",
+  "split_summary": {
+    "split_type": "chronological_temporal",
+    "random_seed": 42,
+    "train": {
+      "total": 3003,
+      "positives": 3,
+      "ratio": 0.000999000999000999,
+      "time_range": [
+        42,
+        91571
+      ],
+      "day_range": [
+        1,
+        2
+      ]
+    },
+    "val": {
+      "total": 0,
+      "positives": 0,
+      "ratio": 0.0,
+      "time_range": [
+        0,
+        0
+      ]
+    },
+    "test": {
+      "total": 0,
+      "positives": 0,
+      "ratio": 0.0,
+      "time_range": [
+        0,
+        0
+      ]
+    }
+  },
+  "verification_fingerprint": "214bde3282db259147692c4ffa7f93046f0a6a666d2b811ac3282d82fd8bf084",
+  "unseen_entities": []
+}
