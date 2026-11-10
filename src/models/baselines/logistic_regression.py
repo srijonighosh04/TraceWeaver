@@ -60,3 +60,4 @@ class LogisticRegressionDetector(BaseDetector):
         return {
             name: float(coefs[i]) for i, name in enumerate(feature_names[:len(coefs)])
         }
+

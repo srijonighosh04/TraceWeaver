@@ -1,0 +1,25 @@
+# Configuration for Graph Attention Network (GAT) Edge Detector
+model:
+  name: "GATEdgeDetector"
+  type: "gat"
+  in_node_dim: 6
+  in_edge_dim: 22
+  hidden_dim: 64
+  out_node_dim: 32
+  num_heads: 4
+  dropout: 0.2
+
+training:
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  max_epochs: 30
+  patience: 7
+  grad_clip_norm: 1.0
+  device: "cpu"
+  threshold_method: "optimal_f1"
+  target_recall: 0.95
+  random_seed: 42
+
+loss:
+  type: "BCEWithLogitsLoss"
+  class_weight_strategy: "scale_pos_weight"

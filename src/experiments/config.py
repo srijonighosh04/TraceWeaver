@@ -24,3 +24,4 @@ class BaselineExperimentConfig:
     def to_dict(self) -> Dict[str, Any]:
         """Convert configuration to dictionary."""
         return asdict(self)
+

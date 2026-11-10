@@ -64,3 +64,4 @@ class RandomForestDetector(BaseDetector):
         return {
             name: float(importances[i]) for i, name in enumerate(feature_names[:len(importances)])
         }
+

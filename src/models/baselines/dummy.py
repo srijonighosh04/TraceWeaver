@@ -41,3 +41,4 @@ class DummyDetector(BaseDetector):
         if probs.shape[1] > 1:
             return probs[:, 1]
         return np.zeros(len(data), dtype=float)
+

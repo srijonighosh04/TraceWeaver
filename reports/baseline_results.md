@@ -239,3 +239,4 @@ The establishment of this baseline evaluation suite satisfies all experimental c
 2. **Tabular Performance Bound:** Linear regression and gradient-boosted trees provide strong, interpretable baselines driven by causal interaction and historical fan-out features.
 3. **Leakage Protection:** Validated zero temporal leakage across train, validation, and test splits.
 4. **Motivation for Graph Learning:** Documented the inherent failure modes of tabular models on multi-hop attack trajectories, establishing the exact experimental benchmark against which TraceWeaver's GNN architectures (`src/graphs/`) will be measured.
+
