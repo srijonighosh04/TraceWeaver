@@ -282,3 +282,4 @@ def extract_features_from_events(
             X = transformer.transform(X)
 
     return X, y, record_ids
+

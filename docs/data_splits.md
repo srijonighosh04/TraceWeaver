@@ -102,3 +102,4 @@ Each manifest records:
 - Exact event counts, benign counts, and malicious lateral-movement counts per partition.
 - List of held-out inductive entity IDs.
 - SHA-256 verification hash of the partition record IDs.
+

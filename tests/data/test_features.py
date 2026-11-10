@@ -138,3 +138,4 @@ def test_transformer_metadata_persistence(tmp_path):
     assert reloaded.feature_names == FEATURE_NAMES
     assert np.allclose(reloaded.means, transformer.means)
     assert np.allclose(reloaded.stds, transformer.stds)
+

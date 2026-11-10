@@ -73,3 +73,4 @@ Where $\mu_{\text{train}}$ and $\sigma_{\text{train}}$ are computed strictly on 
 
 ### Metadata Persistence
 Learned normalization parameters are exported to [`data/manifests/feature_metadata.json`](file:///c:/Users/SRIJONI%20GHOSH/OneDrive/Documents/Coding/TraceWeaver/data/manifests/feature_metadata.json) to guarantee that all downstream models (Random Forest, XGBoost, GCN, GAT, GraphSAGE) consume identical, reproducible input matrices.
+
