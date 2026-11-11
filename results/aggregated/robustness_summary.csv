@@ -1,0 +1,76 @@
+experiment,condition,model,auprc,auroc,precision,recall,f1_score,fpr,fn,fp,tp
+Exp_A_Temporal_Generalization,Near Horizon (Days 22-28),Random Forest,1.0,1.0,1.0,0.4286,0.6,0.0,4,0,3
+Exp_A_Temporal_Generalization,Near Horizon (Days 22-28),XGBoost,1.0,1.0,1.0,0.1429,0.25,0.0,6,0,1
+Exp_A_Temporal_Generalization,Near Horizon (Days 22-28),GCN,0.5856,0.9961,0.0,0.0,0.0,0.0,7,0,0
+Exp_A_Temporal_Generalization,Near Horizon (Days 22-28),GAT,0.6339,0.9943,0.0,0.0,0.0,0.0,7,0,0
+Exp_A_Temporal_Generalization,Near Horizon (Days 22-28),GraphSAGE,0.8274,0.998,1.0,0.4286,0.6,0.0,4,0,3
+Exp_A_Temporal_Generalization,Far Horizon (Days 29-35),Random Forest,1.0,1.0,0.0,0.0,0.0,0.0,6,0,0
+Exp_A_Temporal_Generalization,Far Horizon (Days 29-35),XGBoost,0.9167,0.999,0.0,0.0,0.0,0.0,6,0,0
+Exp_A_Temporal_Generalization,Far Horizon (Days 29-35),GCN,0.7688,0.9976,0.0,0.0,0.0,0.0,6,0,0
+Exp_A_Temporal_Generalization,Far Horizon (Days 29-35),GAT,0.8062,0.9976,0.0,0.0,0.0,0.0,6,0,0
+Exp_A_Temporal_Generalization,Far Horizon (Days 29-35),GraphSAGE,0.5379,0.9943,0.0,0.0,0.0,0.0,6,0,0
+Exp_B_Unseen_Hosts,Seen Hosts Subgraph,Random Forest,1.0,1.0,1.0,0.5,0.6667,0.0,3,0,3
+Exp_B_Unseen_Hosts,Seen Hosts Subgraph,XGBoost,1.0,1.0,1.0,0.1667,0.2857,0.0,5,0,1
+Exp_B_Unseen_Hosts,Seen Hosts Subgraph,GCN,0.5883,0.9959,0.0,0.0,0.0,0.0,6,0,0
+Exp_B_Unseen_Hosts,Seen Hosts Subgraph,GAT,0.7319,0.9962,0.0,0.0,0.0,0.0,6,0,0
+Exp_B_Unseen_Hosts,Seen Hosts Subgraph,GraphSAGE,0.7688,0.9971,1.0,0.3333,0.5,0.0,4,0,2
+Exp_B_Unseen_Hosts,Unseen Held-Out Hosts,Random Forest,1.0,1.0,0.0,0.0,0.0,0.0,1,0,0
+Exp_B_Unseen_Hosts,Unseen Held-Out Hosts,XGBoost,1.0,1.0,0.0,0.0,0.0,0.0,1,0,0
+Exp_B_Unseen_Hosts,Unseen Held-Out Hosts,GCN,0.5,0.9924,0.0,0.0,0.0,0.0,1,0,0
+Exp_B_Unseen_Hosts,Unseen Held-Out Hosts,GAT,0.3333,0.9848,0.0,0.0,0.0,0.0,1,0,0
+Exp_B_Unseen_Hosts,Unseen Held-Out Hosts,GraphSAGE,1.0,1.0,1.0,1.0,1.0,0.0,0,0,1
+Exp_C_Rare_Attacks,Prevalence_0.2%,Random Forest,1.0,1.0,1.0,0.4286,0.6,0.0,4,0,3
+Exp_C_Rare_Attacks,Prevalence_0.2%,XGBoost,1.0,1.0,1.0,0.1429,0.25,0.0,6,0,1
+Exp_C_Rare_Attacks,Prevalence_0.2%,GCN,0.5856,0.9961,0.0,0.0,0.0,0.0,7,0,0
+Exp_C_Rare_Attacks,Prevalence_0.2%,GAT,0.6339,0.9943,0.0,0.0,0.0,0.0,7,0,0
+Exp_C_Rare_Attacks,Prevalence_0.2%,GraphSAGE,0.8274,0.998,1.0,0.4286,0.6,0.0,4,0,3
+Exp_C_Rare_Attacks,Prevalence_0.5%,Random Forest,1.0,1.0,1.0,0.4286,0.6,0.0,4,0,3
+Exp_C_Rare_Attacks,Prevalence_0.5%,XGBoost,1.0,1.0,1.0,0.1429,0.25,0.0,6,0,1
+Exp_C_Rare_Attacks,Prevalence_0.5%,GCN,0.5856,0.9961,0.0,0.0,0.0,0.0,7,0,0
+Exp_C_Rare_Attacks,Prevalence_0.5%,GAT,0.6339,0.9943,0.0,0.0,0.0,0.0,7,0,0
+Exp_C_Rare_Attacks,Prevalence_0.5%,GraphSAGE,0.8274,0.998,1.0,0.4286,0.6,0.0,4,0,3
+Exp_C_Rare_Attacks,Prevalence_1.0%,Random Forest,1.0,1.0,1.0,0.4286,0.6,0.0,4,0,3
+Exp_C_Rare_Attacks,Prevalence_1.0%,XGBoost,1.0,1.0,1.0,0.1429,0.25,0.0,6,0,1
+Exp_C_Rare_Attacks,Prevalence_1.0%,GCN,0.5856,0.9961,0.0,0.0,0.0,0.0,7,0,0
+Exp_C_Rare_Attacks,Prevalence_1.0%,GAT,0.6339,0.9942,0.0,0.0,0.0,0.0,7,0,0
+Exp_C_Rare_Attacks,Prevalence_1.0%,GraphSAGE,0.8274,0.9979,1.0,0.4286,0.6,0.0,4,0,3
+Exp_C_Rare_Attacks,Prevalence_2.0%,Random Forest,1.0,1.0,1.0,0.4286,0.6,0.0,4,0,3
+Exp_C_Rare_Attacks,Prevalence_2.0%,XGBoost,1.0,1.0,1.0,0.1429,0.25,0.0,6,0,1
+Exp_C_Rare_Attacks,Prevalence_2.0%,GCN,0.7546,0.9971,0.0,0.0,0.0,0.0,7,0,0
+Exp_C_Rare_Attacks,Prevalence_2.0%,GAT,0.7782,0.9946,0.0,0.0,0.0,0.0,7,0,0
+Exp_C_Rare_Attacks,Prevalence_2.0%,GraphSAGE,0.9094,0.9983,1.0,0.4286,0.6,0.0,4,0,3
+Exp_D_Information_Loss,Telemetry_100% (Drop 0%),Random Forest,1.0,1.0,1.0,0.4286,0.6,0.0,4,0,3
+Exp_D_Information_Loss,Telemetry_100% (Drop 0%),XGBoost,1.0,1.0,1.0,0.1429,0.25,0.0,6,0,1
+Exp_D_Information_Loss,Telemetry_100% (Drop 0%),GCN,0.5856,0.9961,0.0,0.0,0.0,0.0,7,0,0
+Exp_D_Information_Loss,Telemetry_100% (Drop 0%),GAT,0.6339,0.9943,0.0,0.0,0.0,0.0,7,0,0
+Exp_D_Information_Loss,Telemetry_100% (Drop 0%),GraphSAGE,0.8274,0.998,1.0,0.4286,0.6,0.0,4,0,3
+Exp_D_Information_Loss,Telemetry_90% (Drop 10%),Random Forest,1.0,1.0,1.0,0.4286,0.6,0.0,4,0,3
+Exp_D_Information_Loss,Telemetry_90% (Drop 10%),XGBoost,1.0,1.0,1.0,0.1429,0.25,0.0,6,0,1
+Exp_D_Information_Loss,Telemetry_90% (Drop 10%),GCN,0.5856,0.9961,0.0,0.0,0.0,0.0,7,0,0
+Exp_D_Information_Loss,Telemetry_90% (Drop 10%),GAT,0.6339,0.9943,0.0,0.0,0.0,0.0,7,0,0
+Exp_D_Information_Loss,Telemetry_90% (Drop 10%),GraphSAGE,0.8274,0.998,1.0,0.4286,0.6,0.0,4,0,3
+Exp_D_Information_Loss,Telemetry_75% (Drop 25%),Random Forest,1.0,1.0,1.0,0.4286,0.6,0.0,4,0,3
+Exp_D_Information_Loss,Telemetry_75% (Drop 25%),XGBoost,1.0,1.0,1.0,0.1429,0.25,0.0,6,0,1
+Exp_D_Information_Loss,Telemetry_75% (Drop 25%),GCN,0.5856,0.9961,0.0,0.0,0.0,0.0,7,0,0
+Exp_D_Information_Loss,Telemetry_75% (Drop 25%),GAT,0.6339,0.9943,0.0,0.0,0.0,0.0,7,0,0
+Exp_D_Information_Loss,Telemetry_75% (Drop 25%),GraphSAGE,0.8274,0.998,1.0,0.4286,0.6,0.0,4,0,3
+Exp_D_Information_Loss,Telemetry_50% (Drop 50%),Random Forest,1.0,1.0,1.0,0.4286,0.6,0.0,4,0,3
+Exp_D_Information_Loss,Telemetry_50% (Drop 50%),XGBoost,1.0,1.0,1.0,0.1429,0.25,0.0,6,0,1
+Exp_D_Information_Loss,Telemetry_50% (Drop 50%),GCN,0.5856,0.9961,0.0,0.0,0.0,0.0,7,0,0
+Exp_D_Information_Loss,Telemetry_50% (Drop 50%),GAT,0.6339,0.9943,0.0,0.0,0.0,0.0,7,0,0
+Exp_D_Information_Loss,Telemetry_50% (Drop 50%),GraphSAGE,0.8274,0.998,1.0,0.4286,0.6,0.0,4,0,3
+Exp_E_Class_Imbalance,RF Unweighted ERM,RF,1.0,1.0,1.0,0.2857,0.4444,0.0,5,0,2
+Exp_E_Class_Imbalance,RF Balanced Weighting,RF,1.0,1.0,1.0,0.4286,0.6,0.0,4,0,3
+Exp_E_Class_Imbalance,RF Majority Undersampling,RF,1.0,1.0,1.0,0.4286,0.6,0.0,4,0,3
+Exp_E_Class_Imbalance,GAT Unweighted ERM,GAT,0.0548,0.9031,0.0337,1.0,0.0651,0.2871,0,201,7
+Exp_E_Class_Imbalance,GAT Cost-Sensitive Weighting,GAT,0.6339,0.9943,0.0,0.0,0.0,0.0,7,0,0
+Exp_F_Distribution_Shift,Peak Business Hours,Random Forest,0.0,0.5,0.0,0.0,0.0,0.0,0,0,0
+Exp_F_Distribution_Shift,Peak Business Hours,XGBoost,0.0,0.5,0.0,0.0,0.0,0.0,0,0,0
+Exp_F_Distribution_Shift,Peak Business Hours,GCN,0.0,0.5,0.0,0.0,0.0,0.0,0,0,0
+Exp_F_Distribution_Shift,Peak Business Hours,GAT,0.0,0.5,0.0,0.0,0.0,0.0,0,0,0
+Exp_F_Distribution_Shift,Peak Business Hours,GraphSAGE,0.0,0.5,0.0,0.0,0.0,0.0,0,0,0
+Exp_F_Distribution_Shift,Off-Peak Night/Weekend,Random Forest,1.0,1.0,1.0,0.4286,0.6,0.0,4,0,3
+Exp_F_Distribution_Shift,Off-Peak Night/Weekend,XGBoost,1.0,1.0,1.0,0.1429,0.25,0.0,6,0,1
+Exp_F_Distribution_Shift,Off-Peak Night/Weekend,GCN,0.5856,0.9936,0.0,0.0,0.0,0.0,7,0,0
+Exp_F_Distribution_Shift,Off-Peak Night/Weekend,GAT,0.6339,0.9906,0.0,0.0,0.0,0.0,7,0,0
+Exp_F_Distribution_Shift,Off-Peak Night/Weekend,GraphSAGE,0.8274,0.9967,1.0,0.4286,0.6,0.0,4,0,3

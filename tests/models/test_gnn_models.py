@@ -10,6 +10,7 @@ from src.models.gnn import (
     NeighborhoodBaselineDetector,
     GCNEdgeDetector,
     GATEdgeDetector,
+    GraphSAGEEdgeDetector,
     GNNTrainer,
     compute_class_pos_weight,
     snapshot_to_pyg_data,
@@ -47,7 +48,7 @@ def synthetic_graph():
 
 @pytest.mark.parametrize(
     "model_cls",
-    [NeighborhoodBaselineDetector, GCNEdgeDetector, GATEdgeDetector],
+    [NeighborhoodBaselineDetector, GCNEdgeDetector, GATEdgeDetector, GraphSAGEEdgeDetector],
 )
 def test_tensor_dimensions_and_forward(model_cls, synthetic_graph):
     """Verify forward pass output dimensions and finite values across all models."""
@@ -72,7 +73,7 @@ def test_tensor_dimensions_and_forward(model_cls, synthetic_graph):
 
 @pytest.mark.parametrize(
     "model_cls",
-    [NeighborhoodBaselineDetector, GCNEdgeDetector, GATEdgeDetector],
+    [NeighborhoodBaselineDetector, GCNEdgeDetector, GATEdgeDetector, GraphSAGEEdgeDetector],
 )
 def test_loss_calculation_and_backpropagation(model_cls, synthetic_graph):
     """Verify loss computation with class-weighting and valid gradient backpropagation."""
@@ -111,7 +112,7 @@ def test_loss_calculation_and_backpropagation(model_cls, synthetic_graph):
 
 @pytest.mark.parametrize(
     "model_cls",
-    [NeighborhoodBaselineDetector, GCNEdgeDetector, GATEdgeDetector],
+    [NeighborhoodBaselineDetector, GCNEdgeDetector, GATEdgeDetector, GraphSAGEEdgeDetector],
 )
 def test_inference_and_predict_proba(model_cls, synthetic_graph):
     """Verify predict_proba outputs valid probability bounds in [0.0, 1.0]."""
@@ -133,7 +134,7 @@ def test_inference_and_predict_proba(model_cls, synthetic_graph):
 
 @pytest.mark.parametrize(
     "model_cls",
-    [NeighborhoodBaselineDetector, GCNEdgeDetector, GATEdgeDetector],
+    [NeighborhoodBaselineDetector, GCNEdgeDetector, GATEdgeDetector, GraphSAGEEdgeDetector],
 )
 def test_missing_and_isolated_nodes(model_cls):
     """Verify robust operation when graph contains isolated/disconnected nodes."""
@@ -166,7 +167,7 @@ def test_missing_and_isolated_nodes(model_cls):
 
 @pytest.mark.parametrize(
     "model_cls",
-    [NeighborhoodBaselineDetector, GCNEdgeDetector, GATEdgeDetector],
+    [NeighborhoodBaselineDetector, GCNEdgeDetector, GATEdgeDetector, GraphSAGEEdgeDetector],
 )
 def test_evaluation_edge_masking(model_cls, synthetic_graph):
     """Verify model can compute node embeddings on one topology while evaluating target edges."""
