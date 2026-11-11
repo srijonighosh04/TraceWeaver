@@ -233,3 +233,4 @@ class GNNTrainer:
                 "test_preds": (test_probs >= chosen_threshold).astype(int).tolist(),
             },
         }
+

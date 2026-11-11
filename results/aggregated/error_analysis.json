@@ -1,0 +1,52 @@
+{
+  "total_test_events": 706,
+  "total_true_attacks": 6,
+  "missed_by_all_count": 0,
+  "missed_by_all_indices": [],
+  "detected_only_by_graph_count": 0,
+  "detected_only_by_graph_indices": [],
+  "detected_only_by_tabular_count": 4,
+  "detected_only_by_tabular_indices": [
+    109,
+    112,
+    406,
+    408
+  ],
+  "detected_by_both_count": 2,
+  "detected_by_both_indices": [
+    110,
+    407
+  ],
+  "unique_false_positives": {
+    "Random Forest": 0,
+    "XGBoost": 0,
+    "GCN": 0,
+    "GAT": 2
+  },
+  "pairwise_prediction_correlation": {
+    "Random Forest": {
+      "Random Forest": 1.0,
+      "XGBoost": 0.9949,
+      "GCN": 0.2282,
+      "GAT": 0.2361
+    },
+    "XGBoost": {
+      "Random Forest": 0.9949,
+      "XGBoost": 1.0,
+      "GCN": 0.1964,
+      "GAT": 0.2047
+    },
+    "GCN": {
+      "Random Forest": 0.2282,
+      "XGBoost": 0.1964,
+      "GCN": 1.0,
+      "GAT": 0.8897
+    },
+    "GAT": {
+      "Random Forest": 0.2361,
+      "XGBoost": 0.2047,
+      "GCN": 0.8897,
+      "GAT": 1.0
+    }
+  }
+}

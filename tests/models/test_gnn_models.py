@@ -232,3 +232,4 @@ def test_checkpoint_save_and_load(tmp_path, synthetic_graph):
     p_restored = restored.predict_proba(synthetic_graph.x, synthetic_graph.edge_index, synthetic_graph.edge_attr)
 
     np.testing.assert_allclose(p_orig, p_restored, rtol=1e-5, atol=1e-6)
+

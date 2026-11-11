@@ -96,3 +96,4 @@ class NeighborhoodBaselineDetector(BaseEdgeGNN):
         combined = torch.cat([x, neigh_mean], dim=-1)
         h_nodes = self.node_projector(combined)
         return h_nodes
+

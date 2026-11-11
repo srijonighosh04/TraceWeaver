@@ -1,0 +1,85 @@
+# Primary Controlled Comparison Configuration: Random Forest vs XGBoost vs GCN vs GAT
+experiment:
+  name: "primary_controlled_comparison"
+  description: "Controlled comparison between tree ensembles (RF, XGBoost) and GNNs (GCN, GAT) on chronological partitions"
+  random_seed: 42
+  device: "cpu"
+
+dataset:
+  name: "lanl_cyber1_auth"
+  target_field: "binary_label" # 1 = confirmed lateral movement, 0 = benign
+  splits:
+    type: "chronological"
+    train_days: [1, 14]
+    val_days: [15, 21]
+    test_days: [22, 28]
+
+information_controls:
+  tabular_features:
+    count: 25
+    description: "Causal historical interaction features, one-hot event categoricals, diurnal seasonality, and static training degrees"
+  graph_features:
+    node_features: 6
+    edge_attributes: 22
+    description: "Causal node degree accumulators, interaction edge attributes, and dynamic snapshot message-passing topology"
+  leakage_prevention:
+    future_lookahead: "strictly prohibited"
+    transformer_fitting: "training split only"
+    threshold_tuning: "validation split only"
+
+models:
+  random_forest:
+    n_estimators: 100
+    max_depth: 6
+    class_weight: "balanced"
+    random_state: 42
+  xgboost:
+    n_estimators: 100
+    max_depth: 4
+    learning_rate: 0.1
+    class_weight_strategy: "scale_pos_weight"
+    random_state: 42
+  gcn:
+    in_node_dim: 6
+    in_edge_dim: 22
+    hidden_dim: 64
+    out_node_dim: 32
+    num_layers: 2
+    dropout: 0.2
+    learning_rate: 0.005
+    weight_decay: 0.0001
+    max_epochs: 20
+    patience: 5
+    random_state: 42
+  gat:
+    in_node_dim: 6
+    in_edge_dim: 22
+    hidden_dim: 64
+    out_node_dim: 32
+    num_heads: 4
+    dropout: 0.2
+    learning_rate: 0.005
+    weight_decay: 0.0001
+    max_epochs: 20
+    patience: 5
+    random_state: 42
+
+evaluation:
+  primary_metrics:
+    - "auprc"
+    - "auroc"
+    - "f1_score"
+    - "precision"
+    - "recall"
+    - "false_positive_rate"
+    - "false_negatives"
+  top_k_thresholds: [10, 50, 100]
+  fixed_recall_targets: [0.90, 0.95]
+  decision_threshold_method: "optimal_f1"
+
+outputs:
+  metrics_csv: "results/aggregated/model_comparison.csv"
+  predictions_csv: "results/aggregated/per_example_predictions.csv"
+  error_analysis_json: "results/aggregated/error_analysis.json"
+  summary_metrics_json: "results/aggregated/summary_metrics.json"
+  figures_dir: "figures"

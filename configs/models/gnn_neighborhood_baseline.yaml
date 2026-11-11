@@ -22,3 +22,4 @@ training:
 loss:
   type: "BCEWithLogitsLoss"
   class_weight_strategy: "scale_pos_weight"
+

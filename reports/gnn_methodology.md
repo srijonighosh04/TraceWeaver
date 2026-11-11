@@ -233,3 +233,4 @@ The GNN implementation satisfies all research specifications:
 3. **Task Consistency:** Implemented edge classification decoder ensuring direct 1:1 event-level comparability with tabular baselines.
 4. **Leakage Protection:** Validated zero temporal leakage, causal node feature accumulation, and strictly validation-tuned decision thresholds.
 5. **Empirical Verification:** 17/17 GNN unit tests and 70/70 full suite tests passing; pilot benchmark executed and serialized to `results/gnn/`.
+

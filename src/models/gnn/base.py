@@ -189,3 +189,4 @@ class BaseEdgeGNN(nn.Module, abc.ABC):
         payload = torch.load(path, map_location="cpu", weights_only=True)
         self.load_state_dict(payload["state_dict"])
         return payload.get("meta", {})
+

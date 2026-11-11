@@ -104,8 +104,12 @@ data/processed/*
 # Outputs, figures, and execution logs
 results/*
 !results/.gitkeep
+!results/aggregated/
+!results/aggregated/*.csv
+!results/aggregated/*.json
 figures/*
 !figures/.gitkeep
+!figures/*.png
 reports/*
 !reports/.gitkeep
 !reports/*.md

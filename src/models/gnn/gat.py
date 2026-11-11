@@ -110,3 +110,4 @@ class GATEdgeDetector(BaseEdgeGNN):
         # Residual connection from input
         out = h2 + self.input_proj(x)
         return out
+

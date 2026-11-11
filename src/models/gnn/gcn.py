@@ -97,3 +97,4 @@ class GCNEdgeDetector(BaseEdgeGNN):
         # Residual connection from input projection
         h = h + self.input_proj(x)
         return h
+

@@ -70,3 +70,4 @@ class TemporalGNNSplits:
             "node_features": self.feature_dim_node,
             "edge_features": self.feature_dim_edge,
         }
+

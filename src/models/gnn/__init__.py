@@ -22,3 +22,4 @@ __all__ = [
     "snapshot_to_pyg_data",
     "GNNTrainer",
 ]
+
