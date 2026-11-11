@@ -1,0 +1,1222 @@
+{
+  "true_positive": {
+    "test_index": 110,
+    "ground_truth": 1,
+    "security_context": {
+      "source_user": "U99@DOM1",
+      "source_computer": "C2",
+      "dest_computer": "C5",
+      "auth_type": "Kerberos",
+      "logon_type": "Network",
+      "time_seconds": 1904700,
+      "relative_day": 23
+    },
+    "model_predictions": {
+      "random_forest": {
+        "prob": 0.789829279742478,
+        "pred": 1
+      },
+      "xgboost": {
+        "prob": 0.9988154172897339,
+        "pred": 1
+      },
+      "gcn": {
+        "prob": 0.5077493786811829,
+        "pred": 0
+      },
+      "gat": {
+        "prob": 0.40204060077667236,
+        "pred": 1
+      }
+    },
+    "tabular_explanations": {
+      "rf_top_positive": [
+        [
+          "diurnal_cos",
+          0.20808469325187617,
+          1.3872125148773193
+        ],
+        [
+          "user_historical_host_count",
+          0.11302977098617703,
+          -2.467830181121826
+        ],
+        [
+          "diurnal_sin",
+          0.08664342219242827,
+          0.38285085558891296
+        ],
+        [
+          "logon_type_Network",
+          0.08524645794561365,
+          1.0
+        ],
+        [
+          "dst_historical_in_volume",
+          0.07494319453922799,
+          1.5046753883361816
+        ]
+      ],
+      "rf_top_negative": [
+        [
+          "time_delta_pair",
+          -0.006117399284848943,
+          0.4234600067138672
+        ],
+        [
+          "is_new_host_for_user",
+          -0.002142412432585843,
+          0.0
+        ]
+      ],
+      "xgb_top_positive": [
+        [
+          "src_historical_out_volume",
+          5.214992660786956,
+          1.5524883270263672
+        ],
+        [
+          "user_historical_host_count",
+          3.309153256546706,
+          -2.467830181121826
+        ],
+        [
+          "diurnal_cos",
+          2.7261756523884833,
+          1.3872125148773193
+        ],
+        [
+          "dst_historical_in_volume",
+          0.9168927322328091,
+          1.5046753883361816
+        ],
+        [
+          "diurnal_sin",
+          0.31554610282182693,
+          0.38285085558891296
+        ]
+      ],
+      "xgb_top_negative": [
+        [
+          "time_delta_pair",
+          -0.09180830789729953,
+          0.4234600067138672
+        ],
+        [
+          "is_new_host_for_user",
+          -0.01939914332702756,
+          0.0
+        ]
+      ]
+    },
+    "graph_explanations": {
+      "gat_top_explanatory_edges": [
+        {
+          "rank": 1,
+          "subgraph_edge_idx": 253,
+          "global_edge_idx": 253,
+          "src_node": 1,
+          "dst_node": 7,
+          "importance_score": 1.1324882507324219e-06
+        },
+        {
+          "rank": 2,
+          "subgraph_edge_idx": 675,
+          "global_edge_idx": 675,
+          "src_node": 1,
+          "dst_node": 7,
+          "importance_score": 1.1324882507324219e-06
+        },
+        {
+          "rank": 3,
+          "subgraph_edge_idx": 510,
+          "global_edge_idx": 510,
+          "src_node": 1,
+          "dst_node": 7,
+          "importance_score": 1.1324882507324219e-06
+        },
+        {
+          "rank": 4,
+          "subgraph_edge_idx": 451,
+          "global_edge_idx": 451,
+          "src_node": 1,
+          "dst_node": 7,
+          "importance_score": 1.1324882507324219e-06
+        },
+        {
+          "rank": 5,
+          "subgraph_edge_idx": 392,
+          "global_edge_idx": 392,
+          "src_node": 1,
+          "dst_node": 7,
+          "importance_score": 1.1324882507324219e-06
+        }
+      ],
+      "gat_continuous_mask_top": [
+        {
+          "rank": 1,
+          "subgraph_edge_idx": 444,
+          "global_edge_idx": 444,
+          "src_node": 6,
+          "dst_node": 1,
+          "importance_score": 0.8672376871109009
+        },
+        {
+          "rank": 2,
+          "subgraph_edge_idx": 556,
+          "global_edge_idx": 556,
+          "src_node": 7,
+          "dst_node": 3,
+          "importance_score": 0.8666166067123413
+        },
+        {
+          "rank": 3,
+          "subgraph_edge_idx": 640,
+          "global_edge_idx": 640,
+          "src_node": 4,
+          "dst_node": 3,
+          "importance_score": 0.8656160235404968
+        },
+        {
+          "rank": 4,
+          "subgraph_edge_idx": 651,
+          "global_edge_idx": 651,
+          "src_node": 1,
+          "dst_node": 8,
+          "importance_score": 0.8642401695251465
+        },
+        {
+          "rank": 5,
+          "subgraph_edge_idx": 496,
+          "global_edge_idx": 496,
+          "src_node": 5,
+          "dst_node": 8,
+          "importance_score": 0.8603255152702332
+        }
+      ],
+      "gcn_top_explanatory_edges": [
+        {
+          "rank": 1,
+          "subgraph_edge_idx": 77,
+          "global_edge_idx": 77,
+          "src_node": 0,
+          "dst_node": 5,
+          "importance_score": 2.0265579223632812e-06
+        },
+        {
+          "rank": 2,
+          "subgraph_edge_idx": 153,
+          "global_edge_idx": 153,
+          "src_node": 0,
+          "dst_node": 5,
+          "importance_score": 2.0265579223632812e-06
+        },
+        {
+          "rank": 3,
+          "subgraph_edge_idx": 190,
+          "global_edge_idx": 190,
+          "src_node": 0,
+          "dst_node": 5,
+          "importance_score": 2.0265579223632812e-06
+        },
+        {
+          "rank": 4,
+          "subgraph_edge_idx": 511,
+          "global_edge_idx": 511,
+          "src_node": 0,
+          "dst_node": 5,
+          "importance_score": 2.0265579223632812e-06
+        },
+        {
+          "rank": 5,
+          "subgraph_edge_idx": 490,
+          "global_edge_idx": 490,
+          "src_node": 0,
+          "dst_node": 5,
+          "importance_score": 2.0265579223632812e-06
+        }
+      ],
+      "num_subgraph_nodes": 9,
+      "num_subgraph_edges": 706
+    }
+  },
+  "disagreement_tabular_detects": {
+    "test_index": 109,
+    "ground_truth": 1,
+    "security_context": {
+      "source_user": "U99@DOM1",
+      "source_computer": "C1",
+      "dest_computer": "C2",
+      "auth_type": "Kerberos",
+      "logon_type": "Network",
+      "time_seconds": 1904400,
+      "relative_day": 23
+    },
+    "model_predictions": {
+      "random_forest": {
+        "prob": 0.8390778206823599,
+        "pred": 1
+      },
+      "xgboost": {
+        "prob": 0.9987748265266418,
+        "pred": 1
+      },
+      "gcn": {
+        "prob": 0.5078193545341492,
+        "pred": 0
+      },
+      "gat": {
+        "prob": 0.3997994363307953,
+        "pred": 0
+      }
+    },
+    "tabular_explanations": {
+      "rf_top_positive": [
+        [
+          "diurnal_cos",
+          0.2101118050282821,
+          1.3956294059753418
+        ],
+        [
+          "user_historical_host_count",
+          0.10958094022993464,
+          -2.467830181121826
+        ],
+        [
+          "diurnal_sin",
+          0.09886896510375663,
+          0.3535105586051941
+        ],
+        [
+          "logon_type_Network",
+          0.0918940955400467,
+          1.0
+        ],
+        [
+          "dst_historical_in_volume",
+          0.0809697522514034,
+          1.6073936223983765
+        ]
+      ],
+      "rf_top_negative": [
+        [
+          "is_new_host_for_user",
+          -0.003779893796890974,
+          0.0
+        ]
+      ],
+      "xgb_top_positive": [
+        [
+          "src_historical_out_volume",
+          5.214992660786956,
+          1.5316250324249268
+        ],
+        [
+          "user_historical_host_count",
+          3.2929804985783995,
+          -2.467830181121826
+        ],
+        [
+          "diurnal_cos",
+          2.63313224138692,
+          1.3956294059753418
+        ],
+        [
+          "dst_historical_in_volume",
+          0.9168927322328091,
+          1.6073936223983765
+        ],
+        [
+          "logon_type_Network",
+          0.3159608265012503,
+          1.0
+        ]
+      ],
+      "xgb_top_negative": [
+        [
+          "is_new_host_for_user",
+          -0.01939914332702756,
+          0.0
+        ]
+      ]
+    },
+    "graph_explanations": {
+      "gat_top_explanatory_edges": [
+        {
+          "rank": 1,
+          "subgraph_edge_idx": 691,
+          "global_edge_idx": 691,
+          "src_node": 1,
+          "dst_node": 3,
+          "importance_score": 1.1324882507324219e-06
+        },
+        {
+          "rank": 2,
+          "subgraph_edge_idx": 299,
+          "global_edge_idx": 299,
+          "src_node": 1,
+          "dst_node": 3,
+          "importance_score": 1.1324882507324219e-06
+        },
+        {
+          "rank": 3,
+          "subgraph_edge_idx": 542,
+          "global_edge_idx": 542,
+          "src_node": 1,
+          "dst_node": 3,
+          "importance_score": 1.1324882507324219e-06
+        },
+        {
+          "rank": 4,
+          "subgraph_edge_idx": 582,
+          "global_edge_idx": 582,
+          "src_node": 1,
+          "dst_node": 3,
+          "importance_score": 1.1324882507324219e-06
+        },
+        {
+          "rank": 5,
+          "subgraph_edge_idx": 143,
+          "global_edge_idx": 143,
+          "src_node": 1,
+          "dst_node": 3,
+          "importance_score": 1.1324882507324219e-06
+        }
+      ],
+      "gat_continuous_mask_top": [
+        {
+          "rank": 1,
+          "subgraph_edge_idx": 354,
+          "global_edge_idx": 354,
+          "src_node": 3,
+          "dst_node": 2,
+          "importance_score": 0.8708565831184387
+        },
+        {
+          "rank": 2,
+          "subgraph_edge_idx": 637,
+          "global_edge_idx": 637,
+          "src_node": 8,
+          "dst_node": 0,
+          "importance_score": 0.8690247535705566
+        },
+        {
+          "rank": 3,
+          "subgraph_edge_idx": 540,
+          "global_edge_idx": 540,
+          "src_node": 3,
+          "dst_node": 2,
+          "importance_score": 0.8681056499481201
+        },
+        {
+          "rank": 4,
+          "subgraph_edge_idx": 634,
+          "global_edge_idx": 634,
+          "src_node": 4,
+          "dst_node": 0,
+          "importance_score": 0.867371678352356
+        },
+        {
+          "rank": 5,
+          "subgraph_edge_idx": 428,
+          "global_edge_idx": 428,
+          "src_node": 8,
+          "dst_node": 7,
+          "importance_score": 0.8667417764663696
+        }
+      ],
+      "gcn_top_explanatory_edges": [
+        {
+          "rank": 1,
+          "subgraph_edge_idx": 66,
+          "global_edge_idx": 66,
+          "src_node": 0,
+          "dst_node": 8,
+          "importance_score": 1.9669532775878906e-06
+        },
+        {
+          "rank": 2,
+          "subgraph_edge_idx": 129,
+          "global_edge_idx": 129,
+          "src_node": 0,
+          "dst_node": 8,
+          "importance_score": 1.9669532775878906e-06
+        },
+        {
+          "rank": 3,
+          "subgraph_edge_idx": 92,
+          "global_edge_idx": 92,
+          "src_node": 0,
+          "dst_node": 8,
+          "importance_score": 1.9669532775878906e-06
+        },
+        {
+          "rank": 4,
+          "subgraph_edge_idx": 101,
+          "global_edge_idx": 101,
+          "src_node": 0,
+          "dst_node": 8,
+          "importance_score": 1.9669532775878906e-06
+        },
+        {
+          "rank": 5,
+          "subgraph_edge_idx": 213,
+          "global_edge_idx": 213,
+          "src_node": 0,
+          "dst_node": 8,
+          "importance_score": 1.9669532775878906e-06
+        }
+      ],
+      "num_subgraph_nodes": 9,
+      "num_subgraph_edges": 706
+    }
+  },
+  "false_positive_graph": {
+    "test_index": 108,
+    "ground_truth": 0,
+    "security_context": {
+      "source_user": "U10@DOM1",
+      "source_computer": "C3",
+      "dest_computer": "C7",
+      "auth_type": "Kerberos",
+      "logon_type": "Network",
+      "time_seconds": 1904258,
+      "relative_day": 23
+    },
+    "model_predictions": {
+      "random_forest": {
+        "prob": 0.10944253779526761,
+        "pred": 0
+      },
+      "xgboost": {
+        "prob": 0.012236352078616619,
+        "pred": 0
+      },
+      "gcn": {
+        "prob": 0.5079309940338135,
+        "pred": 0
+      },
+      "gat": {
+        "prob": 0.4020504057407379,
+        "pred": 1
+      }
+    },
+    "tabular_explanations": {
+      "rf_top_positive": [
+        [
+          "diurnal_cos",
+          0.07917521667404799,
+          1.3993839025497437
+        ],
+        [
+          "logon_type_Network",
+          0.03595615214435384,
+          1.0
+        ],
+        [
+          "dst_historical_in_volume",
+          0.0319127412684611,
+          1.4740302562713623
+        ],
+        [
+          "src_historical_out_volume",
+          0.025252951622242108,
+          1.4930012226104736
+        ],
+        [
+          "auth_type_Kerberos",
+          0.015274834662559442,
+          1.0
+        ]
+      ],
+      "rf_top_negative": [
+        [
+          "user_historical_host_count",
+          -0.11316411451611202,
+          0.3224363625049591
+        ],
+        [
+          "is_new_host_for_user",
+          -0.00403843151696492,
+          0.0
+        ],
+        [
+          "time_delta_pair",
+          -0.003960146986064501,
+          0.4202856123447418
+        ],
+        [
+          "is_first_contact_pair",
+          -0.0013132899953052402,
+          0.0
+        ]
+      ],
+      "xgb_top_positive": [
+        [
+          "diurnal_cos",
+          2.408770761657506,
+          1.3993839025497437
+        ],
+        [
+          "src_historical_out_volume",
+          1.8365075029991567,
+          1.4930012226104736
+        ],
+        [
+          "logon_type_Network",
+          0.3159608265012503,
+          1.0
+        ],
+        [
+          "auth_type_Kerberos",
+          0.2871309855952859,
+          1.0
+        ],
+        [
+          "dst_historical_in_volume",
+          0.23115340314805508,
+          1.4740302562713623
+        ]
+      ],
+      "xgb_top_negative": [
+        [
+          "user_historical_host_count",
+          -3.5282496340759097,
+          0.3224363625049591
+        ],
+        [
+          "is_new_host_for_user",
+          -0.01939914332702756,
+          0.0
+        ]
+      ]
+    },
+    "graph_explanations": {
+      "gat_top_explanatory_edges": [
+        {
+          "rank": 1,
+          "subgraph_edge_idx": 411,
+          "global_edge_idx": 411,
+          "src_node": 1,
+          "dst_node": 0,
+          "importance_score": 1.0132789611816406e-06
+        },
+        {
+          "rank": 2,
+          "subgraph_edge_idx": 462,
+          "global_edge_idx": 462,
+          "src_node": 1,
+          "dst_node": 0,
+          "importance_score": 1.0132789611816406e-06
+        },
+        {
+          "rank": 3,
+          "subgraph_edge_idx": 615,
+          "global_edge_idx": 615,
+          "src_node": 1,
+          "dst_node": 0,
+          "importance_score": 1.0132789611816406e-06
+        },
+        {
+          "rank": 4,
+          "subgraph_edge_idx": 188,
+          "global_edge_idx": 188,
+          "src_node": 1,
+          "dst_node": 0,
+          "importance_score": 1.0132789611816406e-06
+        },
+        {
+          "rank": 5,
+          "subgraph_edge_idx": 580,
+          "global_edge_idx": 580,
+          "src_node": 1,
+          "dst_node": 0,
+          "importance_score": 1.0132789611816406e-06
+        }
+      ],
+      "gat_continuous_mask_top": [
+        {
+          "rank": 1,
+          "subgraph_edge_idx": 7,
+          "global_edge_idx": 7,
+          "src_node": 3,
+          "dst_node": 6,
+          "importance_score": 0.8737940192222595
+        },
+        {
+          "rank": 2,
+          "subgraph_edge_idx": 50,
+          "global_edge_idx": 50,
+          "src_node": 0,
+          "dst_node": 7,
+          "importance_score": 0.8684718608856201
+        },
+        {
+          "rank": 3,
+          "subgraph_edge_idx": 114,
+          "global_edge_idx": 114,
+          "src_node": 8,
+          "dst_node": 0,
+          "importance_score": 0.8672736287117004
+        },
+        {
+          "rank": 4,
+          "subgraph_edge_idx": 500,
+          "global_edge_idx": 500,
+          "src_node": 5,
+          "dst_node": 7,
+          "importance_score": 0.8668215274810791
+        },
+        {
+          "rank": 5,
+          "subgraph_edge_idx": 9,
+          "global_edge_idx": 9,
+          "src_node": 2,
+          "dst_node": 0,
+          "importance_score": 0.8654314279556274
+        }
+      ],
+      "gcn_top_explanatory_edges": [
+        {
+          "rank": 1,
+          "subgraph_edge_idx": 663,
+          "global_edge_idx": 663,
+          "src_node": 0,
+          "dst_node": 6,
+          "importance_score": 2.1457672119140625e-06
+        },
+        {
+          "rank": 2,
+          "subgraph_edge_idx": 57,
+          "global_edge_idx": 57,
+          "src_node": 0,
+          "dst_node": 6,
+          "importance_score": 2.1457672119140625e-06
+        },
+        {
+          "rank": 3,
+          "subgraph_edge_idx": 529,
+          "global_edge_idx": 529,
+          "src_node": 0,
+          "dst_node": 6,
+          "importance_score": 2.1457672119140625e-06
+        },
+        {
+          "rank": 4,
+          "subgraph_edge_idx": 17,
+          "global_edge_idx": 17,
+          "src_node": 0,
+          "dst_node": 6,
+          "importance_score": 2.1457672119140625e-06
+        },
+        {
+          "rank": 5,
+          "subgraph_edge_idx": 356,
+          "global_edge_idx": 356,
+          "src_node": 0,
+          "dst_node": 6,
+          "importance_score": 2.1457672119140625e-06
+        }
+      ],
+      "num_subgraph_nodes": 9,
+      "num_subgraph_edges": 706
+    }
+  },
+  "false_negative_graph": {
+    "test_index": 112,
+    "ground_truth": 1,
+    "security_context": {
+      "source_user": "U99@DOM1",
+      "source_computer": "C5",
+      "dest_computer": "C7",
+      "auth_type": "Kerberos",
+      "logon_type": "Network",
+      "time_seconds": 1905000,
+      "relative_day": 23
+    },
+    "model_predictions": {
+      "random_forest": {
+        "prob": 0.799031200079918,
+        "pred": 1
+      },
+      "xgboost": {
+        "prob": 0.9985206723213196,
+        "pred": 1
+      },
+      "gcn": {
+        "prob": 0.5082195401191711,
+        "pred": 0
+      },
+      "gat": {
+        "prob": 0.40111044049263,
+        "pred": 0
+      }
+    },
+    "tabular_explanations": {
+      "rf_top_positive": [
+        [
+          "diurnal_cos",
+          0.19869451056118123,
+          1.378140926361084
+        ],
+        [
+          "user_historical_host_count",
+          0.10802644572337158,
+          -2.467830181121826
+        ],
+        [
+          "diurnal_sin",
+          0.08585690340551082,
+          0.4120052456855774
+        ],
+        [
+          "logon_type_Network",
+          0.08505423390073702,
+          1.0
+        ],
+        [
+          "dst_historical_in_volume",
+          0.07562118940870277,
+          1.4828771352767944
+        ]
+      ],
+      "rf_top_negative": [
+        [
+          "is_new_host_for_user",
+          -0.00520156048820354,
+          0.0
+        ]
+      ],
+      "xgb_top_positive": [
+        [
+          "src_historical_out_volume",
+          5.214992660786956,
+          1.5441924333572388
+        ],
+        [
+          "user_historical_host_count",
+          3.278935243692249,
+          -2.467830181121826
+        ],
+        [
+          "diurnal_cos",
+          2.2535117816366257,
+          1.378140926361084
+        ],
+        [
+          "dst_historical_in_volume",
+          0.9168927322328091,
+          1.4828771352767944
+        ],
+        [
+          "logon_type_Network",
+          0.3159608265012503,
+          1.0
+        ]
+      ],
+      "xgb_top_negative": [
+        [
+          "is_new_host_for_user",
+          -0.01939914332702756,
+          0.0
+        ]
+      ]
+    },
+    "graph_explanations": {
+      "gat_top_explanatory_edges": [
+        {
+          "rank": 1,
+          "subgraph_edge_idx": 694,
+          "global_edge_idx": 694,
+          "src_node": 1,
+          "dst_node": 0,
+          "importance_score": 1.043081283569336e-06
+        },
+        {
+          "rank": 2,
+          "subgraph_edge_idx": 411,
+          "global_edge_idx": 411,
+          "src_node": 1,
+          "dst_node": 0,
+          "importance_score": 1.043081283569336e-06
+        },
+        {
+          "rank": 3,
+          "subgraph_edge_idx": 462,
+          "global_edge_idx": 462,
+          "src_node": 1,
+          "dst_node": 0,
+          "importance_score": 1.043081283569336e-06
+        },
+        {
+          "rank": 4,
+          "subgraph_edge_idx": 83,
+          "global_edge_idx": 83,
+          "src_node": 1,
+          "dst_node": 6,
+          "importance_score": 1.043081283569336e-06
+        },
+        {
+          "rank": 5,
+          "subgraph_edge_idx": 312,
+          "global_edge_idx": 312,
+          "src_node": 1,
+          "dst_node": 6,
+          "importance_score": 1.043081283569336e-06
+        }
+      ],
+      "gat_continuous_mask_top": [
+        {
+          "rank": 1,
+          "subgraph_edge_idx": 559,
+          "global_edge_idx": 559,
+          "src_node": 0,
+          "dst_node": 3,
+          "importance_score": 0.8718039989471436
+        },
+        {
+          "rank": 2,
+          "subgraph_edge_idx": 555,
+          "global_edge_idx": 555,
+          "src_node": 3,
+          "dst_node": 7,
+          "importance_score": 0.8674048185348511
+        },
+        {
+          "rank": 3,
+          "subgraph_edge_idx": 42,
+          "global_edge_idx": 42,
+          "src_node": 7,
+          "dst_node": 4,
+          "importance_score": 0.8654932379722595
+        },
+        {
+          "rank": 4,
+          "subgraph_edge_idx": 546,
+          "global_edge_idx": 546,
+          "src_node": 2,
+          "dst_node": 2,
+          "importance_score": 0.8649362921714783
+        },
+        {
+          "rank": 5,
+          "subgraph_edge_idx": 237,
+          "global_edge_idx": 237,
+          "src_node": 2,
+          "dst_node": 2,
+          "importance_score": 0.8640009164810181
+        }
+      ],
+      "gcn_top_explanatory_edges": [
+        {
+          "rank": 1,
+          "subgraph_edge_idx": 279,
+          "global_edge_idx": 279,
+          "src_node": 0,
+          "dst_node": 5,
+          "importance_score": 1.9669532775878906e-06
+        },
+        {
+          "rank": 2,
+          "subgraph_edge_idx": 353,
+          "global_edge_idx": 353,
+          "src_node": 0,
+          "dst_node": 5,
+          "importance_score": 1.9669532775878906e-06
+        },
+        {
+          "rank": 3,
+          "subgraph_edge_idx": 77,
+          "global_edge_idx": 77,
+          "src_node": 0,
+          "dst_node": 5,
+          "importance_score": 1.9669532775878906e-06
+        },
+        {
+          "rank": 4,
+          "subgraph_edge_idx": 263,
+          "global_edge_idx": 263,
+          "src_node": 0,
+          "dst_node": 5,
+          "importance_score": 1.9669532775878906e-06
+        },
+        {
+          "rank": 5,
+          "subgraph_edge_idx": 490,
+          "global_edge_idx": 490,
+          "src_node": 0,
+          "dst_node": 5,
+          "importance_score": 1.9669532775878906e-06
+        }
+      ],
+      "num_subgraph_nodes": 9,
+      "num_subgraph_edges": 706
+    }
+  },
+  "high_confidence_benign": {
+    "test_index": 52,
+    "ground_truth": 0,
+    "security_context": {
+      "source_user": "U10@DOM1",
+      "source_computer": "C4",
+      "dest_computer": "C8",
+      "auth_type": "NTLM",
+      "logon_type": "Interactive",
+      "time_seconds": 1855712,
+      "relative_day": 22
+    },
+    "model_predictions": {
+      "random_forest": {
+        "prob": 0.0,
+        "pred": 0
+      },
+      "xgboost": {
+        "prob": 0.00035848430707119405,
+        "pred": 0
+      },
+      "gcn": {
+        "prob": 0.48592618107795715,
+        "pred": 0
+      },
+      "gat": {
+        "prob": 0.3518608808517456,
+        "pred": 0
+      }
+    },
+    "tabular_explanations": {
+      "rf_top_positive": [
+        [
+          "dst_historical_in_volume",
+          0.019162036532943603,
+          1.5132701396942139
+        ],
+        [
+          "src_historical_out_volume",
+          0.014991046583163551,
+          1.4065135717391968
+        ],
+        [
+          "is_logon_orientation",
+          0.0023759892841917463,
+          1.0
+        ],
+        [
+          "diurnal_sin",
+          0.00124246901483275,
+          0.18340906500816345
+        ],
+        [
+          "auth_type_Negotiate",
+          0.000731666682404466,
+          0.0
+        ]
+      ],
+      "rf_top_negative": [
+        [
+          "user_historical_host_count",
+          -0.03016927235905314,
+          0.3224363625049591
+        ],
+        [
+          "logon_type_Network",
+          -0.005350841514300555,
+          0.0
+        ],
+        [
+          "auth_type_Kerberos",
+          -0.0029386432442697697,
+          0.0
+        ],
+        [
+          "is_first_contact_pair",
+          -0.0018384187002084217,
+          0.0
+        ],
+        [
+          "logon_type_Interactive",
+          -0.001422757895779796,
+          1.0
+        ]
+      ],
+      "xgb_top_positive": [
+        [
+          "src_historical_out_volume",
+          1.8123144044727086,
+          1.4065135717391968
+        ],
+        [
+          "dst_historical_in_volume",
+          0.3333403405547142,
+          1.5132701396942139
+        ],
+        [
+          "is_logon_orientation",
+          0.021756359338760377,
+          1.0
+        ],
+        [
+          "logon_type_Service",
+          0.0027608132362365724,
+          0.0
+        ]
+      ],
+      "xgb_top_negative": [
+        [
+          "user_historical_host_count",
+          -3.492925329301506,
+          0.3224363625049591
+        ],
+        [
+          "diurnal_cos",
+          -0.1820281703583896,
+          -1.4076746702194214
+        ],
+        [
+          "diurnal_sin",
+          -0.08061925493180752,
+          0.18340906500816345
+        ],
+        [
+          "auth_type_Kerberos",
+          -0.07911041878163814,
+          0.0
+        ],
+        [
+          "logon_type_Network",
+          -0.07659870937466622,
+          0.0
+        ]
+      ]
+    },
+    "graph_explanations": {
+      "gat_top_explanatory_edges": [
+        {
+          "rank": 1,
+          "subgraph_edge_idx": 213,
+          "global_edge_idx": 213,
+          "src_node": 0,
+          "dst_node": 8,
+          "importance_score": 1.3709068298339844e-06
+        },
+        {
+          "rank": 2,
+          "subgraph_edge_idx": 564,
+          "global_edge_idx": 564,
+          "src_node": 0,
+          "dst_node": 8,
+          "importance_score": 1.3709068298339844e-06
+        },
+        {
+          "rank": 3,
+          "subgraph_edge_idx": 373,
+          "global_edge_idx": 373,
+          "src_node": 0,
+          "dst_node": 8,
+          "importance_score": 1.3709068298339844e-06
+        },
+        {
+          "rank": 4,
+          "subgraph_edge_idx": 101,
+          "global_edge_idx": 101,
+          "src_node": 0,
+          "dst_node": 8,
+          "importance_score": 1.3709068298339844e-06
+        },
+        {
+          "rank": 5,
+          "subgraph_edge_idx": 92,
+          "global_edge_idx": 92,
+          "src_node": 0,
+          "dst_node": 8,
+          "importance_score": 1.3709068298339844e-06
+        }
+      ],
+      "gat_continuous_mask_top": [
+        {
+          "rank": 1,
+          "subgraph_edge_idx": 83,
+          "global_edge_idx": 83,
+          "src_node": 1,
+          "dst_node": 6,
+          "importance_score": 0.8733225464820862
+        },
+        {
+          "rank": 2,
+          "subgraph_edge_idx": 626,
+          "global_edge_idx": 626,
+          "src_node": 2,
+          "dst_node": 6,
+          "importance_score": 0.8717846870422363
+        },
+        {
+          "rank": 3,
+          "subgraph_edge_idx": 81,
+          "global_edge_idx": 81,
+          "src_node": 2,
+          "dst_node": 8,
+          "importance_score": 0.8676269054412842
+        },
+        {
+          "rank": 4,
+          "subgraph_edge_idx": 42,
+          "global_edge_idx": 42,
+          "src_node": 7,
+          "dst_node": 4,
+          "importance_score": 0.8671356439590454
+        },
+        {
+          "rank": 5,
+          "subgraph_edge_idx": 373,
+          "global_edge_idx": 373,
+          "src_node": 0,
+          "dst_node": 8,
+          "importance_score": 0.8652042746543884
+        }
+      ],
+      "gcn_top_explanatory_edges": [
+        {
+          "rank": 1,
+          "subgraph_edge_idx": 77,
+          "global_edge_idx": 77,
+          "src_node": 0,
+          "dst_node": 5,
+          "importance_score": 2.115964889526367e-06
+        },
+        {
+          "rank": 2,
+          "subgraph_edge_idx": 153,
+          "global_edge_idx": 153,
+          "src_node": 0,
+          "dst_node": 5,
+          "importance_score": 2.115964889526367e-06
+        },
+        {
+          "rank": 3,
+          "subgraph_edge_idx": 190,
+          "global_edge_idx": 190,
+          "src_node": 0,
+          "dst_node": 5,
+          "importance_score": 2.115964889526367e-06
+        },
+        {
+          "rank": 4,
+          "subgraph_edge_idx": 636,
+          "global_edge_idx": 636,
+          "src_node": 0,
+          "dst_node": 3,
+          "importance_score": 2.115964889526367e-06
+        },
+        {
+          "rank": 5,
+          "subgraph_edge_idx": 467,
+          "global_edge_idx": 467,
+          "src_node": 0,
+          "dst_node": 5,
+          "importance_score": 2.115964889526367e-06
+        }
+      ],
+      "num_subgraph_nodes": 9,
+      "num_subgraph_edges": 706
+    }
+  }
+}

@@ -1,0 +1,511 @@
+{
+  "thresholds": {
+    "rf": 0.739666387259119,
+    "xgb": 0.9980691075325012,
+    "gcn": 0.5113655924797058,
+    "gat": 0.4014780819416046
+  },
+  "rf_global_importance": [
+    {
+      "feature": "diurnal_cos",
+      "importance": 0.2851405304233047,
+      "importance_pct": 28.514053042330467
+    },
+    {
+      "feature": "user_historical_host_count",
+      "importance": 0.277749393686575,
+      "importance_pct": 27.7749393686575
+    },
+    {
+      "feature": "logon_type_Network",
+      "importance": 0.12081615479365365,
+      "importance_pct": 12.081615479365365
+    },
+    {
+      "feature": "diurnal_sin",
+      "importance": 0.08908287689359401,
+      "importance_pct": 8.908287689359401
+    },
+    {
+      "feature": "auth_type_Kerberos",
+      "importance": 0.0699056359036293,
+      "importance_pct": 6.99056359036293
+    },
+    {
+      "feature": "is_logon_orientation",
+      "importance": 0.039745188719446094,
+      "importance_pct": 3.974518871944609
+    },
+    {
+      "feature": "src_historical_out_volume",
+      "importance": 0.024060284015896122,
+      "importance_pct": 2.4060284015896123
+    },
+    {
+      "feature": "time_delta_pair",
+      "importance": 0.019024813026501223,
+      "importance_pct": 1.9024813026501224
+    },
+    {
+      "feature": "dst_historical_in_volume",
+      "importance": 0.01869383361094321,
+      "importance_pct": 1.869383361094321
+    },
+    {
+      "feature": "logon_type_Interactive",
+      "importance": 0.01478181797998039,
+      "importance_pct": 1.478181797998039
+    },
+    {
+      "feature": "auth_type_NTLM",
+      "importance": 0.01129847104769247,
+      "importance_pct": 1.129847104769247
+    },
+    {
+      "feature": "logon_type_Service",
+      "importance": 0.009251264176153294,
+      "importance_pct": 0.9251264176153293
+    },
+    {
+      "feature": "is_new_host_for_user",
+      "importance": 0.007653653038998295,
+      "importance_pct": 0.7653653038998295
+    },
+    {
+      "feature": "is_success",
+      "importance": 0.004556913216836199,
+      "importance_pct": 0.4556913216836199
+    },
+    {
+      "feature": "auth_type_Negotiate",
+      "importance": 0.004445814263791665,
+      "importance_pct": 0.4445814263791665
+    },
+    {
+      "feature": "is_first_contact_pair",
+      "importance": 0.0031479795567341106,
+      "importance_pct": 0.31479795567341107
+    },
+    {
+      "feature": "is_cross_host",
+      "importance": 0.000645375646270347,
+      "importance_pct": 0.06453756462703471
+    },
+    {
+      "feature": "logon_type_RemoteInteractive",
+      "importance": 0.0,
+      "importance_pct": 0.0
+    },
+    {
+      "feature": "auth_type_UNKNOWN",
+      "importance": 0.0,
+      "importance_pct": 0.0
+    },
+    {
+      "feature": "auth_type_MICROSOFT_AUTH_PKG",
+      "importance": 0.0,
+      "importance_pct": 0.0
+    },
+    {
+      "feature": "auth_type_Other",
+      "importance": 0.0,
+      "importance_pct": 0.0
+    },
+    {
+      "feature": "logon_type_Batch",
+      "importance": 0.0,
+      "importance_pct": 0.0
+    },
+    {
+      "feature": "logon_type_UNKNOWN",
+      "importance": 0.0,
+      "importance_pct": 0.0
+    },
+    {
+      "feature": "src_training_out_degree",
+      "importance": 0.0,
+      "importance_pct": 0.0
+    },
+    {
+      "feature": "dst_training_in_degree",
+      "importance": 0.0,
+      "importance_pct": 0.0
+    }
+  ],
+  "xgb_global_importance": [
+    {
+      "feature": "logon_type_Network",
+      "importance": 0.30405792593955994,
+      "importance_pct": 30.405791198650512
+    },
+    {
+      "feature": "user_historical_host_count",
+      "importance": 0.22810950875282288,
+      "importance_pct": 22.81094982850001
+    },
+    {
+      "feature": "auth_type_Kerberos",
+      "importance": 0.17184357345104218,
+      "importance_pct": 17.184356556523294
+    },
+    {
+      "feature": "is_logon_orientation",
+      "importance": 0.16221186518669128,
+      "importance_pct": 16.221185774287598
+    },
+    {
+      "feature": "time_delta_pair",
+      "importance": 0.035150084644556046,
+      "importance_pct": 3.515008303153755
+    },
+    {
+      "feature": "logon_type_Service",
+      "importance": 0.0333205945789814,
+      "importance_pct": 3.3320593049917218
+    },
+    {
+      "feature": "src_historical_out_volume",
+      "importance": 0.02608332224190235,
+      "importance_pct": 2.608332104495271
+    },
+    {
+      "feature": "diurnal_cos",
+      "importance": 0.016942933201789856,
+      "importance_pct": 1.6942932424287758
+    },
+    {
+      "feature": "dst_historical_in_volume",
+      "importance": 0.014176894910633564,
+      "importance_pct": 1.4176894260063475
+    },
+    {
+      "feature": "diurnal_sin",
+      "importance": 0.008013560436666012,
+      "importance_pct": 0.801356006892803
+    },
+    {
+      "feature": "is_new_host_for_user",
+      "importance": 8.978254481917247e-05,
+      "importance_pct": 0.008978254069909973
+    },
+    {
+      "feature": "auth_type_UNKNOWN",
+      "importance": 0.0,
+      "importance_pct": 0.0
+    },
+    {
+      "feature": "logon_type_Interactive",
+      "importance": 0.0,
+      "importance_pct": 0.0
+    },
+    {
+      "feature": "auth_type_Negotiate",
+      "importance": 0.0,
+      "importance_pct": 0.0
+    },
+    {
+      "feature": "auth_type_MICROSOFT_AUTH_PKG",
+      "importance": 0.0,
+      "importance_pct": 0.0
+    },
+    {
+      "feature": "auth_type_NTLM",
+      "importance": 0.0,
+      "importance_pct": 0.0
+    },
+    {
+      "feature": "auth_type_Other",
+      "importance": 0.0,
+      "importance_pct": 0.0
+    },
+    {
+      "feature": "logon_type_RemoteInteractive",
+      "importance": 0.0,
+      "importance_pct": 0.0
+    },
+    {
+      "feature": "is_cross_host",
+      "importance": 0.0,
+      "importance_pct": 0.0
+    },
+    {
+      "feature": "logon_type_Batch",
+      "importance": 0.0,
+      "importance_pct": 0.0
+    },
+    {
+      "feature": "logon_type_UNKNOWN",
+      "importance": 0.0,
+      "importance_pct": 0.0
+    },
+    {
+      "feature": "is_success",
+      "importance": 0.0,
+      "importance_pct": 0.0
+    },
+    {
+      "feature": "is_first_contact_pair",
+      "importance": 0.0,
+      "importance_pct": 0.0
+    },
+    {
+      "feature": "src_training_out_degree",
+      "importance": 0.0,
+      "importance_pct": 0.0
+    },
+    {
+      "feature": "dst_training_in_degree",
+      "importance": 0.0,
+      "importance_pct": 0.0
+    }
+  ],
+  "xgb_permutation_importance": [
+    {
+      "feature": "user_historical_host_count",
+      "mean_drop": 0.6317460317460317,
+      "std_drop": 0.0
+    },
+    {
+      "feature": "auth_type_NTLM",
+      "mean_drop": 0.0,
+      "std_drop": 0.0
+    },
+    {
+      "feature": "auth_type_Negotiate",
+      "mean_drop": 0.0,
+      "std_drop": 0.0
+    },
+    {
+      "feature": "auth_type_MICROSOFT_AUTH_PKG",
+      "mean_drop": 0.0,
+      "std_drop": 0.0
+    },
+    {
+      "feature": "auth_type_Other",
+      "mean_drop": 0.0,
+      "std_drop": 0.0
+    },
+    {
+      "feature": "auth_type_UNKNOWN",
+      "mean_drop": 0.0,
+      "std_drop": 0.0
+    },
+    {
+      "feature": "logon_type_Network",
+      "mean_drop": 0.0,
+      "std_drop": 0.0
+    },
+    {
+      "feature": "logon_type_Interactive",
+      "mean_drop": 0.0,
+      "std_drop": 0.0
+    },
+    {
+      "feature": "auth_type_Kerberos",
+      "mean_drop": 0.0,
+      "std_drop": 0.0
+    },
+    {
+      "feature": "logon_type_RemoteInteractive",
+      "mean_drop": 0.0,
+      "std_drop": 0.0
+    },
+    {
+      "feature": "logon_type_Batch",
+      "mean_drop": 0.0,
+      "std_drop": 0.0
+    },
+    {
+      "feature": "logon_type_UNKNOWN",
+      "mean_drop": 0.0,
+      "std_drop": 0.0
+    },
+    {
+      "feature": "logon_type_Service",
+      "mean_drop": 0.0,
+      "std_drop": 0.0
+    },
+    {
+      "feature": "is_success",
+      "mean_drop": 0.0,
+      "std_drop": 0.0
+    },
+    {
+      "feature": "is_cross_host",
+      "mean_drop": 0.0,
+      "std_drop": 0.0
+    },
+    {
+      "feature": "diurnal_sin",
+      "mean_drop": 0.0,
+      "std_drop": 0.0
+    },
+    {
+      "feature": "is_logon_orientation",
+      "mean_drop": 0.0,
+      "std_drop": 0.0
+    },
+    {
+      "feature": "diurnal_cos",
+      "mean_drop": 0.0,
+      "std_drop": 0.0
+    },
+    {
+      "feature": "time_delta_pair",
+      "mean_drop": 0.0,
+      "std_drop": 0.0
+    },
+    {
+      "feature": "src_historical_out_volume",
+      "mean_drop": 0.0,
+      "std_drop": 0.0
+    },
+    {
+      "feature": "is_first_contact_pair",
+      "mean_drop": 0.0,
+      "std_drop": 0.0
+    },
+    {
+      "feature": "dst_historical_in_volume",
+      "mean_drop": 0.0,
+      "std_drop": 0.0
+    },
+    {
+      "feature": "is_new_host_for_user",
+      "mean_drop": 0.0,
+      "std_drop": 0.0
+    },
+    {
+      "feature": "src_training_out_degree",
+      "mean_drop": 0.0,
+      "std_drop": 0.0
+    },
+    {
+      "feature": "dst_training_in_degree",
+      "mean_drop": 0.0,
+      "std_drop": 0.0
+    }
+  ],
+  "fidelity_evaluations": {
+    "xgb_true_positive": {
+      "k_range": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "p_original": 0.9988154172897339,
+      "fidelity_plus": [
+        6.473064422607422e-05,
+        0.9850904382765293,
+        0.9981565481284633,
+        0.9979628059081733,
+        0.9981206329539418
+      ],
+      "fidelity_minus": [
+        0.9984569329826627,
+        0.0509946346282959,
+        0.0030345916748046875,
+        0.0030345916748046875,
+        0.0007942914962768555
+      ],
+      "auc_fidelity_plus": 0.7958790311822668
+    },
+    "gat_true_positive": {
+      "k_range": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "p_original": 0.40204060077667236,
+      "fidelity_plus": [
+        1.1324882507324219e-06,
+        2.294778823852539e-06,
+        3.516674041748047e-06,
+        4.798173904418945e-06,
+        6.079673767089844e-06
+      ],
+      "fidelity_minus": [
+        5.728006362915039e-05,
+        5.728006362915039e-05,
+        5.728006362915039e-05,
+        5.728006362915039e-05,
+        5.728006362915039e-05
+      ],
+      "auc_fidelity_plus": 3.564357757568359e-06
+    },
+    "xgb_disagreement_tabular_detects": {
+      "k_range": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "p_original": 0.9987748265266418,
+      "fidelity_plus": [
+        6.669759750366211e-05,
+        0.9847350614145398,
+        0.9980330351390876,
+        0.9978149319067597,
+        0.9983270849334076
+      ],
+      "fidelity_minus": [
+        0.9984163422195707,
+        0.05095404386520386,
+        0.0034154653549194336,
+        0.0034154653549194336,
+        0.003095388412475586
+      ],
+      "auc_fidelity_plus": 0.7957953621982596
+    },
+    "gat_disagreement_tabular_detects": {
+      "k_range": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "p_original": 0.3997994363307953,
+      "fidelity_plus": [
+        1.1324882507324219e-06,
+        2.2649765014648438e-06,
+        3.4868717193603516e-06,
+        4.708766937255859e-06,
+        6.0498714447021484e-06
+      ],
+      "fidelity_minus": [
+        1.4871358871459961e-05,
+        5.710124969482422e-05,
+        7.724761962890625e-05,
+        8.90493392944336e-05,
+        9.682774543762207e-05
+      ],
+      "auc_fidelity_plus": 3.528594970703125e-06
+    }
+  },
+  "stability_evaluations": {
+    "xgb_true_positive": {
+      "mean_spearman_rho": 0.6882051282051281,
+      "std_spearman_rho": 0.11330816031506273,
+      "mean_top3_jaccard": 0.9
+    },
+    "gat_true_positive": {
+      "mean_spearman_rho": 0.9963407893086945,
+      "std_spearman_rho": 3.995982423224106e-05
+    },
+    "xgb_disagreement_tabular_detects": {
+      "mean_spearman_rho": 0.748997668997669,
+      "std_spearman_rho": 0.16146363013112036,
+      "mean_top3_jaccard": 0.9
+    },
+    "gat_disagreement_tabular_detects": {
+      "mean_spearman_rho": 0.997106710134929,
+      "std_spearman_rho": 0.0010897372367806107
+    }
+  }
+}
