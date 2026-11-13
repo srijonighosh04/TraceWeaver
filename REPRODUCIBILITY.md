@@ -214,3 +214,4 @@ TraceWeaver was benchmarked on a standard commodity workstation (Intel Core i7 /
 1. **PyTorch Sparse Aggregation:** CUDA atomic additions for sparse matrix multiplication can introduce non-deterministic floating-point variations. In TraceWeaver, CPU operations are deterministic when using fixed random seeds (`torch.manual_seed(42)`).
 2. **Multi-Threaded XGBoost:** Non-deterministic floating point sums across threads can alter tree split criteria slightly. In TraceWeaver, `random_state=42` and `n_jobs=1` are enforced during critical benchmarking runs to guarantee exact numerical reproducibility.
 3. **Bootstrap Resampling:** Bootstrap confidence intervals depend on random sampling; setting `RandomState(seed)` in `paired_cluster_bootstrap_ci` ensures identical intervals across runs.
+

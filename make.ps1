@@ -84,3 +84,4 @@ switch ($Target) {
         Write-Host "Unknown target: $Target. Run '.\make.ps1 help' for options." -ForegroundColor Red
     }
 }
+
