@@ -150,3 +150,4 @@ def test_gnn_fidelity_and_stability(mock_graph_data):
 
     stab = compute_gnn_stability(explainer, x=x, edge_index=edge_index, edge_attr=edge_attr, target_idx=0, n_trials=2)
     assert "mean_spearman_rho" in stab
+

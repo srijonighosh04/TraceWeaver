@@ -186,3 +186,4 @@ Missed by All Models                         0   []
 1. **Tree Ensembles Are Superior Ingress Detectors:** Because initial breach points do not yet have an established graph attack trajectory, tree models relying on point-in-time credential novelty and off-peak diurnal features are essential for catch-at-ingress capability.
 2. **GNNs Excel as Multi-Hop Lateral Corroborators:** Once an attack progresses beyond the first hop, GNN message passing accumulates relational evidence across the compromised path.
 3. **Hybrid Ensemble Potential:** A hybrid model that gates GNN alerts with tabular credential novelty checks would eliminate spatial diffusion false positives (such as Event 108) while retaining multi-hop topological reasoning.
+

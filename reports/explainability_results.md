@@ -91,3 +91,4 @@ Evaluating the empirical evidence across global importances, local SHAP attribut
 
 ### Operational Recommendation:
 In enterprise SOC deployments, **hybrid ensemble architectures** provide the optimal trade-off: tabular tree ensembles provide high-precision, low-latency ingress detection without spatial contamination, while graph neural networks provide multi-hop path tracking and zero-shot entity generalization across expanding enterprise infrastructure.
+

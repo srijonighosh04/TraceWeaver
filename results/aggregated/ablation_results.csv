@@ -1,0 +1,21 @@
+ablation_study,condition,features_used,auprc,auroc,f1,precision,recall,fpr,false_positives,false_negatives,notes
+1. Graph Repr vs Feature-Only,"XGBoost (Full D=25, With Static Graph Features)",25,1.0,1.0,1.0,1.0,1.0,0.0,0,0,Full tabular baseline including graph in/out degrees
+1. Graph Repr vs Feature-Only,"XGBoost (Feature-Only D=23, No Graph Degree Features)",23,1.0,1.0,1.0,1.0,1.0,0.0,0,0,Pure point-in-time protocol and causal behavioral counters only
+2. Graph-Window Size,GAT (1-Day Short Rolling Window: 1 Days),22,0.006189684988729762,0.2326190476190476,0.016853932584269662,0.0084985835694051,1.0,1.0,700,0,Training graph spans 1 days (101 edges)
+2. Graph-Window Size,GAT (7-Day Medium Window: 7 Days),22,0.6742424242424242,0.9959523809523809,0.5217391304347826,0.35294117647058826,1.0,0.015714285714285715,11,0,Training graph spans 7 days (704 edges)
+2. Graph-Window Size,GAT (14-Day Cumulative Window: 14 Days),22,0.6160714285714286,0.9961904761904762,0.6,0.42857142857142855,1.0,0.011428571428571429,8,0,Training graph spans 14 days (1409 edges)
+3. Feature Modality Ablation,Full Architecture (Node Features + Edge Attributes),28,0.31636141636141635,0.99,0.0,0.0,0.0,0.0,0,6,Modality ablation mode: full
+3. Feature Modality Ablation,Node Features Only (Edge Attributes Zeroed),28,0.007833309847091859,0.31,0.0,0.0,0.0,0.09,63,6,Modality ablation mode: node_only
+3. Feature Modality Ablation,Edge Attributes Only (Node Features Constant),23,0.4527417027417027,0.9940476190476191,0.5882352941176471,0.45454545454545453,0.8333333333333334,0.008571428571428572,6,1,Modality ablation mode: edge_only
+3. Feature Modality Ablation,Topology Only (All Features Replaced with Degree Constants),2,0.008708272859216255,0.5121428571428571,0.017266187050359712,0.008708272859216255,1.0,0.9757142857142858,683,0,Modality ablation mode: topology_only
+4. Graph Sparsification,100% Edges Retained (Unsparsified Baseline),706,0.6332722832722832,0.9957142857142857,0.3,0.17647058823529413,1.0,0.04,28,0,Edge count: 706 edges
+4. Graph Sparsification,75% Edges Retained (Bottom 25% Pruned),531,0.7027777777777778,0.9974603174603175,0.0,0.0,0.0,0.0,0,6,Edge count: 531 edges
+4. Graph Sparsification,50% Edges Retained (Bottom 50% Pruned),356,0.7958333333333333,0.9957142857142857,0.0,0.0,0.0,0.0,0,6,Edge count: 356 edges
+5. Temporal Information Contribution,XGBoost With Full Temporal Context (Diurnal & Deltas),25,1.0,1.0,1.0,1.0,1.0,0.0,0,0,"Includes diurnal_sin, diurnal_cos, time_delta_pair"
+5. Temporal Information Contribution,XGBoost Without Temporal Context (Non-Temporal D=22),22,1.0,1.0,1.0,1.0,1.0,0.0,0,0,Diurnal cycle and delta features completely ablated
+6. Class Weighting Strategies,"GAT (Unweighted ERM (Weight = 1.0), w=1.0)",22,0.01253013318830092,0.6254761904761904,0.0326975476839237,0.01662049861495845,1.0,0.5071428571428571,355,0,Loss weight applied to minority class: 1.00
+6. Class Weighting Strategies,"GAT (Square-Root Inverse Frequency, w=12.5)",22,0.005194106552850819,0.06095238095238096,0.016853932584269662,0.0084985835694051,1.0,1.0,700,0,Loss weight applied to minority class: 12.47
+6. Class Weighting Strategies,"GAT (Balanced Inverse Frequency, w=155.6)",22,0.6833333333333332,0.9959523809523809,0.5,0.5,0.5,0.004285714285714286,3,3,Loss weight applied to minority class: 155.56
+6. Class Weighting Strategies,"GAT (Extreme Overweighting (2x Balanced), w=311.1)",22,0.43934300993124525,0.9930952380952381,0.0,0.0,0.0,0.0,0,6,Loss weight applied to minority class: 311.11
+7. Structure vs Feature Disentanglement,GAT With Genuine Topological Adjacency (True Graph),22,0.416967291967292,0.9938095238095238,0.7058823529411765,0.5454545454545454,1.0,0.007142857142857143,5,0,Authentic enterprise communication topology
+7. Structure vs Feature Disentanglement,GAT With Randomized Adjacency (Destroyed Graph Topology),22,0.5248316498316499,0.9938095238095238,0.0,0.0,0.0,0.0,0,6,Edges randomly permuted; node & edge features unchanged

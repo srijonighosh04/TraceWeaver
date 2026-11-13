@@ -115,3 +115,4 @@ To prevent disclosure of sensitive infrastructure information:
 2. All computer and server identities are mapped to neutral identifiers (`C<id>`).
 3. Timestamps are reported as relative offsets in seconds and days from experiment inception.
 4. No proprietary credential formats, password hashes, or domain controller IP addresses are exposed.
+
