@@ -18,3 +18,4 @@ if "xxhash" not in sys.modules:
         m.xxh64_hexdigest = lambda x=b"": "0000000000000000"
         m.xxh32_hexdigest = lambda x=b"": "00000000"
         sys.modules["xxhash"] = m
+

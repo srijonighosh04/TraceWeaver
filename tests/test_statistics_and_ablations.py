@@ -148,3 +148,4 @@ def test_campaign_level_detection():
     assert summary["total_attack_campaigns"] == 2
     assert summary["model_campaign_recall"]["Model A"]["campaign_recall"] == 1.0
     assert summary["model_campaign_recall"]["Model B"]["campaign_recall"] == 0.0
+

@@ -385,3 +385,4 @@ def campaign_level_detection_analysis(
         }
 
     return summary
+

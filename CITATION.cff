@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software or benchmark in your research, please cite it as below."
+authors:
+  - name: "TraceWeaver Research Team"
+title: "TraceWeaver: Benchmarking Graph Neural Networks and Tree Ensembles for Lateral-Movement Detection under Operational Enterprise Constraints"
+version: 1.0.0
+date-released: 2026-11-13
+url: "https://github.com/srijonighosh04/TraceWeaver"
+keywords:
+  - "cybersecurity"
+  - "lateral movement"
+  - "graph neural networks"
+  - "tree ensembles"
+  - "enterprise security"
+  - "anomaly detection"
+  - "authentication telemetry"
+license: MIT
